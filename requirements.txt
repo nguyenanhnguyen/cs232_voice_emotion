@@ -1,0 +1,17 @@
+# Phiên bản đã chạy được (Windows, Python 3.13, môi trường code\env).
+# Cài: pip install -r requirements.txt
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+soundfile==0.14.0
+pyarrow==26.0.0
+librosa==1.0.1
+opensmile==2.6.0
+matplotlib==3.11.2
+imageio-ffmpeg==0.8.2
+torch==2.15.0
+transformers==5.24.1
+pytest==9.2.0
+# Tùy chọn, chỉ cho emotion2vec+ (pp3 e2v_*):  pip install funasr modelscope

@@ -1,0 +1,673 @@
+% Báo cáo đồ án CS232 — Nhận diện cảm xúc giọng nói tiếng Việt trên ViSEC.
+% Biên dịch bằng XeLaTeX. Overleaf: tải cả thư mục latex/ lên (main.tex, so_lieu.tex, latexmkrc, hinh/);
+% file latexmkrc đã chọn XeLaTeX. Mọi con số và bảng nằm trong so_lieu.tex, do bao_cao/build.py sinh từ results/.
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[a4paper,left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{graphicx,booktabs,array,float,adjustbox}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\setstretch{1.3}
+\setlist{itemsep=2pt,topsep=4pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000   % tiếng Việt: không ngắt giữa âm tiết theo luật tiếng Anh
+\emergencystretch=3em                          % cho phép giãn dòng thay vì tràn lề
+\graphicspath{{hinh/}}
+\titleformat{\chapter}[hang]{\Large\bfseries}{\chaptertitlename\ \thechapter.}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\appendixname}{Phụ lục}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+
+\newcommand{\bang}[3]{% \bang{chú thích}{nhãn}{nội dung bảng}
+  \begin{table}[H]\centering\small\caption{#1}\label{#2}%
+  \begin{adjustbox}{max width=\linewidth}#3\end{adjustbox}\end{table}}
+
+\input{so_lieu.tex}
+
+\begin{document}
+
+% ------------------------------------------------------------------ TRANG BÌA
+\begin{titlepage}
+\centering
+{\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par}
+{\large\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\par}
+{\large\bfseries KHOA KHOA HỌC MÁY TÍNH\par}
+\vspace{3cm}
+{\large BÁO CÁO ĐỒ ÁN MÔN HỌC\par}
+{\large CS232 -- TÍNH TOÁN ĐA PHƯƠNG TIỆN\par}
+\vspace{1.5cm}
+{\LARGE\bfseries NHẬN DIỆN CẢM XÚC TRONG GIỌNG NÓI TIẾNG VIỆT:\par
+SO SÁNH BA CÁCH BIỂU DIỄN ÂM THANH\par
+TRÊN BỘ DỮ LIỆU ViSEC\par}
+\vspace{2.5cm}
+\begin{tabular}{ll}
+\textbf{Giảng viên:} & ThS. Đỗ Văn Tiến \\[4pt]
+\textbf{Sinh viên thực hiện:} & \\
+\end{tabular}\\[2pt]
+\begin{tabular}{ll}
+\ThanhVien
+\end{tabular}
+\vfill
+{TP. Hồ Chí Minh, tháng 12 năm 2026\par}
+\end{titlepage}
+
+% ------------------------------------------------------------------ TÓM TẮT
+\pagenumbering{roman}
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+Báo cáo trình bày một nghiên cứu so sánh ba cách biểu diễn âm thanh cho bài toán nhận diện bốn cảm xúc
+(\emph{angry}, \emph{happy}, \emph{neutral}, \emph{sad}) trong giọng nói tiếng Việt trên bộ dữ liệu ViSEC
+(\NDoan{} đoạn, \NNguoi{} người nói): (PP1) đặc trưng âm học thiết kế thủ công kết hợp SVM; (PP2) ảnh phổ log-mel
+kết hợp mạng tích chập nhỏ; (PP3) biểu diễn từ hai mô hình tiếng nói học sẵn được giữ nguyên trọng số
+(wav2vec2-base-vi và bộ mã hóa của PhoWhisper-small) kết hợp bộ phân loại nhỏ. Cả ba phương pháp được đánh giá
+trong cùng một khung thí nghiệm: cùng các fold, năm fold lặp với ba seed, độ đo chính là UA, kèm khoảng tin cậy
+95\% bằng bootstrap theo người nói.
+
+Khảo sát dữ liệu cho thấy một người nói chiếm \TiLeSpkO\% số đoạn và có \NTrung{} đoạn trùng lặp hoàn toàn. Với giao
+thức chia theo người nói, PP3 đạt UA \UAwhisper\% (PhoWhisper) và \UAwav\% (wav2vec2), cao hơn đặc trưng MFCC
+\DmfccWhisper{} điểm (CI 95\%: \CImfccWhisperD); khác biệt giữa hai mô hình học sẵn trên âm thanh sạch không có ý
+nghĩa thống kê. Chia ngẫu nhiên làm UA tăng thêm \InflSpkMin{}–\InflSpkMax{} điểm, và việc không xử lý bản trùng làm
+tăng thêm \InflDupMin{}–\InflDupMax{} điểm. Phân tích theo lớp cho thấy biểu diễn tốt nhất của wav2vec2 nằm ở các lớp
+giữa (lớp \WavBestLayer), trong khi lớp cuối thấp hơn \WavDrop{} điểm. Bổ sung đặc trưng cao độ không làm thay đổi kết
+quả một cách có ý nghĩa. Trong các điều kiện làm suy giảm tín hiệu, biểu diễn học sẵn giữ lại phần lớn hiệu năng ở
+nhiễu môi trường 0 dB (PhoWhisper giữ \KeepwhisperEnvZero\% phần trên mức ngẫu nhiên, so với \KeepmfccEnvZero\% của
+MFCC), song thứ tự giữa hai mô hình học sẵn thay đổi theo loại suy giảm.
+
+\medskip\noindent\textbf{Từ khóa:} nhận diện cảm xúc giọng nói, tiếng Việt, MFCC, phổ log-mel, wav2vec 2.0, Whisper,
+đánh giá độc lập người nói, độ bền.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Danh mục từ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Viết tắt & Ý nghĩa \\ \midrule
+SER & Speech Emotion Recognition, nhận diện cảm xúc giọng nói \\
+UA & Unweighted Accuracy, trung bình độ phủ (recall) của các lớp \\
+WA & Weighted Accuracy, độ chính xác trên toàn bộ đoạn \\
+F1 & macro-F1, trung bình F1 của các lớp \\
+CI & Confidence Interval, khoảng tin cậy \\
+SNR & Signal-to-Noise Ratio, tỉ số tín hiệu trên nhiễu \\
+MFCC & Mel-Frequency Cepstral Coefficients \\
+eGeMAPS & extended Geneva Minimalistic Acoustic Parameter Set \\
+CNN & Convolutional Neural Network, mạng nơ-ron tích chập \\
+SVM & Support Vector Machine \\
+LogReg & Logistic Regression, hồi quy logistic \\
+MLP & Multilayer Perceptron \\
+PA, PB, PC, PN & Các giao thức chia dữ liệu (mục~\ref{sec:giaothuc}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ================================================================== CHƯƠNG 1
+\chapter{Giới thiệu}
+
+\section{Bối cảnh}
+Nhận diện cảm xúc giọng nói (SER) là bài toán xác định trạng thái cảm xúc của người nói từ tín hiệu âm thanh. Bài toán có
+ứng dụng trong tổng đài chăm sóc khách hàng, trợ lý ảo và theo dõi sức khỏe tinh thần~\cite{schuller2018}. So với văn
+bản, tín hiệu giọng nói mang thêm các thông tin cận ngôn ngữ như cao độ, cường độ, nhịp điệu và chất giọng; đây là các
+kênh chính truyền tải cảm xúc.
+
+Đối với tiếng Việt, bài toán có hai đặc điểm riêng. Thứ nhất, tiếng Việt là ngôn ngữ có thanh điệu: đường nét cao độ
+vừa phân biệt nghĩa của từ vừa phản ánh cảm xúc, nên hai loại thông tin này chồng lấn trên cùng một đại lượng
+vật lý~\cite{visec2024}. Thứ hai, tài nguyên dữ liệu có gán nhãn cảm xúc còn hạn chế. Bộ dữ liệu ViSEC~\cite{visec2024} là
+một trong số ít bộ dữ liệu công khai cho tiếng Việt và là đối tượng của nghiên cứu này.
+
+Đồ án tiếp cận bài toán từ góc độ của môn Tính toán đa phương tiện: trọng tâm là cách \emph{biểu diễn} dữ liệu âm thanh
+(từ đặc trưng thiết kế thủ công, ảnh phổ, đến biểu diễn học từ dữ liệu lớn) và ảnh hưởng của các phép xử lý đa phương
+tiện thường gặp như nén có mất mát, lấy mẫu lại và nhiễu kênh truyền.
+
+\section{Phát biểu bài toán}
+Cho một đoạn tín hiệu giọng nói $x$ đã được lấy mẫu ở 16~kHz, cần dự đoán nhãn $y \in \{\textit{angry},
+\textit{happy}, \textit{neutral}, \textit{sad}\}$. Mô hình được đánh giá trên các người nói không xuất hiện trong dữ
+liệu huấn luyện, nhằm phản ánh tình huống sử dụng thực tế, trong đó hệ thống phải xử lý giọng của người dùng mới.
+
+\section{Câu hỏi nghiên cứu}
+Nghiên cứu được tổ chức quanh năm câu hỏi:
+\begin{enumerate}[label=\textbf{CH\arabic*.}]
+  \item Trong ba cách biểu diễn âm thanh, cách nào cho UA cao nhất khi đánh giá độc lập người nói, và khác biệt có ý
+        nghĩa thống kê hay không?
+  \item Cách chia dữ liệu (theo người nói hay ngẫu nhiên, có hay không xử lý bản trùng) làm thay đổi kết quả đo bao
+        nhiêu?
+  \item Với mô hình học sẵn, lớp biểu diễn nào chứa nhiều thông tin cảm xúc nhất?
+  \item Do tiếng Việt có thanh điệu, việc bổ sung đặc trưng cao độ tường minh có cải thiện kết quả hay không?
+  \item Hiệu năng suy giảm như thế nào khi âm thanh bị nhiễu, bị nén MP3 hoặc bị hạ tần số lấy mẫu?
+\end{enumerate}
+
+\section{Đóng góp}
+\begin{itemize}
+  \item Một khung thí nghiệm thống nhất cho ba phương pháp: cùng fold, cùng độ đo, cùng quy tắc chọn tham số trên tập
+        validation; kết quả báo cáo kèm khoảng tin cậy và kiểm định ghép cặp.
+  \item Khảo sát chất lượng dữ liệu ViSEC: phát hiện sự mất cân bằng người nói và các đoạn trùng lặp, đề xuất cách chia
+        tương ứng và định lượng mức sai lệch nếu bỏ qua hai vấn đề này.
+  \item Phân tích hiệu năng theo từng lớp của hai mô hình học sẵn, đối chiếu với trọng số lớp do mô hình tự học.
+  \item Đánh giá độ bền trên 13 điều kiện suy giảm tín hiệu, bao gồm nhiễu môi trường thực từ bộ DEMAND~\cite{demand}.
+  \item Mã nguồn có kiểm thử tự động, cho phép tái lập toàn bộ kết quả (Phụ lục~\ref{app:taolap}).
+\end{itemize}
+
+\section{Cấu trúc báo cáo}
+Chương~\ref{chap:lythuyet} trình bày cơ sở lý thuyết. Chương~\ref{chap:dulieu} mô tả dữ liệu, giao thức đánh giá và
+các điều kiện suy giảm. Chương~\ref{chap:phuongphap} trình bày ba phương pháp. Chương~\ref{chap:ketqua} báo cáo kết
+quả; Chương~\ref{chap:thaoluan} thảo luận và Chương~\ref{chap:ketluan} kết luận.
+
+% ================================================================== CHƯƠNG 2
+\chapter{Cơ sở lý thuyết}\label{chap:lythuyet}
+
+\section{Lấy mẫu tín hiệu âm thanh}
+Tín hiệu âm thanh liên tục được số hóa bằng lấy mẫu theo thời gian và lượng tử hóa biên độ~\cite{li2004}. Theo định lý
+lấy mẫu Nyquist--Shannon, tín hiệu lấy mẫu ở tần số $f_s$ chỉ biểu diễn được các thành phần có tần số nhỏ hơn $f_s/2$.
+Với $f_s = 16$~kHz, dải tần hữu ích là 0--8~kHz; khi hạ $f_s$ xuống 8~kHz hoặc 4~kHz, các thành phần trên 4~kHz hoặc
+2~kHz bị loại bỏ. Đây là cơ sở của nhóm điều kiện ``tần số lấy mẫu'' trong mục~\ref{sec:dieukien}.
+
+\section{Biểu diễn thời gian--tần số}
+Biến đổi Fourier thời gian ngắn (STFT) chia tín hiệu thành các khung chồng lấn và tính phổ của từng khung:
+\begin{equation}
+  X(t,k) = \sum_{n=0}^{N-1} x[n + tH]\, w[n]\, e^{-j2\pi kn/N},
+\end{equation}
+trong đó $w$ là hàm cửa sổ độ dài $N$ (25~ms) và $H$ là bước nhảy (10~ms). Thang mel mô phỏng độ nhạy không tuyến tính
+của tai người theo tần số,
+\begin{equation}
+  m(f) = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right).
+\end{equation}
+Phổ công suất $|X(t,k)|^2$ được chiếu qua một dãy bộ lọc tam giác cách đều trên thang mel; lấy logarit năng lượng của
+từng bộ lọc cho ảnh phổ log-mel, là đầu vào của PP2.
+
+\section{Đặc trưng thủ công}
+\paragraph{MFCC.} Hệ số cepstral trên thang mel~\cite{davis1980} thu được bằng biến đổi cosin rời rạc (DCT) của năng
+lượng log-mel,
+\begin{equation}
+  c_i(t) = \sum_{m=1}^{M} \log E_m(t)\, \cos\!\left[\frac{\pi i}{M}\left(m - \tfrac{1}{2}\right)\right],
+\end{equation}
+và mô tả đường bao phổ, tức đặc tính cộng hưởng của tuyến âm. Hệ số đạo hàm $\Delta$ và $\Delta\Delta$ mô tả biến thiên
+theo thời gian. Để có một vector cố định cho mỗi đoạn, các hệ số được tóm tắt bằng trung bình và độ lệch chuẩn theo thời
+gian.
+
+\paragraph{eGeMAPS.} Bộ tham số eGeMAPS~\cite{eyben2016} gồm 88 đặc trưng được chọn cho nghiên cứu giọng nói và tính toán
+cảm xúc: tần số cơ bản, jitter, shimmer, cường độ, độ nghiêng phổ, formant và các đặc trưng nhịp điệu, được trích bằng
+openSMILE~\cite{opensmile}.
+
+\paragraph{Cao độ.} Tần số cơ bản $F_0$ được ước lượng bằng thuật toán pYIN~\cite{pyin}. Để giảm ảnh hưởng của chênh lệch
+giọng cao/thấp giữa người nói, $F_0$ được đổi sang đơn vị nửa cung so với trung vị của đoạn,
+$s = 12\log_2(F_0/\tilde{F_0})$.
+
+\section{Mạng tích chập trên ảnh phổ}
+Khi xem ảnh phổ log-mel như một ảnh hai chiều, mạng tích chập (CNN) có thể học các mẫu cục bộ theo thời gian và tần số.
+SpecAugment~\cite{specaug} là một kỹ thuật tăng cường dữ liệu che ngẫu nhiên các dải tần và đoạn thời gian của ảnh phổ
+trong lúc huấn luyện.
+
+\section{Mô hình tiếng nói học sẵn}
+wav2vec~2.0~\cite{wav2vec2} gồm một bộ mã hóa tích chập trên dạng sóng và một chồng Transformer, được huấn luyện tự giám sát
+trên dữ liệu tiếng nói không nhãn. Mô hình \texttt{wav2vec2-base-vi}~\cite{w2v2vi} là phiên bản cơ sở (12 lớp
+Transformer, 768 chiều, khoảng 95 triệu tham số), chỉ được huấn luyện tự giám sát trên khoảng 13 nghìn giờ âm thanh tiếng
+Việt từ YouTube và không được tinh chỉnh cho nhận dạng tiếng nói. Whisper~\cite{whisper} là mô hình mã hóa--giải mã huấn
+luyện có giám sát yếu cho nhận dạng tiếng nói; PhoWhisper~\cite{phowhisper} là phiên bản tinh chỉnh Whisper đa ngôn ngữ
+trên 844 giờ tiếng Việt với nhiều giọng vùng miền. Nghiên cứu này chỉ
+dùng bộ mã hóa của PhoWhisper-small (12 lớp, 768 chiều).
+
+Các nghiên cứu trước cho thấy thông tin khác nhau tập trung ở các lớp khác nhau của mô hình học sẵn, và tổng có trọng số
+các lớp thường cho kết quả tốt trên nhiều tác vụ~\cite{superb,pepino2021}:
+\begin{equation}
+  \mathbf{h} = \sum_{l=0}^{L} \mathrm{softmax}(\boldsymbol{\alpha})_l\, \mathbf{h}_l ,
+\end{equation}
+trong đó $\mathbf{h}_l$ là biểu diễn của lớp $l$ (lớp 0 là đầu vào của khối Transformer) và $\boldsymbol{\alpha}$ là
+tham số học được.
+
+\section{Các dạng suy giảm tín hiệu}
+\paragraph{Nhiễu cộng.} Tín hiệu bị nhiễu $\tilde{x} = x + g\,n$, với hệ số $g$ chọn sao cho
+\begin{equation}
+  \mathrm{SNR} = 10\log_{10}\frac{P_x}{g^2 P_n}\ \text{(dB)},
+\end{equation}
+trong đó $P_x$, $P_n$ là công suất trung bình của tín hiệu và nhiễu.
+
+\paragraph{Nén MP3.} MP3 là chuẩn nén âm thanh có mất mát, dựa trên mô hình tâm lý âm học: các thành phần bị che lấp hoặc
+nằm dưới ngưỡng nghe được lượng tử hóa thô hơn hoặc loại bỏ~\cite{li2004}. Ở tốc độ bit thấp, bộ mã hóa thường cắt bớt
+dải tần cao và gây méo phổ.
+
+\section{Độ đo và kiểm định thống kê}\label{sec:dodo}
+Với $K=4$ lớp, UA là trung bình độ phủ của các lớp,
+\begin{equation}
+  \mathrm{UA} = \frac{1}{K}\sum_{k=1}^{K} \frac{\mathrm{TP}_k}{N_k},
+\end{equation}
+không phụ thuộc vào tỉ lệ giữa các lớp; mức đoán ngẫu nhiên là 25\%. WA là tỉ lệ đoạn được phân loại đúng; F1 là
+macro-F1.
+
+Các đoạn của cùng một người nói không độc lập với nhau. Vì vậy khoảng tin cậy được ước lượng bằng bootstrap theo cụm
+(cluster bootstrap)~\cite{efron1993}: lấy mẫu lại có hoàn lại \emph{người nói} thay vì từng đoạn. Để so sánh hai phương
+pháp A và B trên cùng các đoạn kiểm tra, hiệu $\Delta\mathrm{UA} = \mathrm{UA}_B - \mathrm{UA}_A$ được ước lượng bằng
+bootstrap ghép cặp theo người nói; khác biệt được xem là có ý nghĩa ở mức 5\% khi khoảng tin cậy 95\% không chứa 0.
+Kiểm định McNemar~\cite{mcnemar1947} được báo cáo để tham khảo; kiểm định này giả định các đoạn độc lập nên có xu hướng
+cho giá trị $p$ nhỏ hơn khi dữ liệu có cấu trúc cụm.
+
+% ================================================================== CHƯƠNG 3
+\chapter{Dữ liệu và giao thức đánh giá}\label{chap:dulieu}
+
+\section{Bộ dữ liệu ViSEC}
+ViSEC~\cite{visec2024} gồm \NDoan{} đoạn giọng nói tiếng Việt của \NNguoi{} người nói, gán một trong bốn nhãn cảm xúc,
+phát hành theo giấy phép CC BY 4.0. Dữ liệu được lấy từ bản phân phối công khai trên Hugging Face và chuyển về định dạng
+WAV 16~kHz, đơn kênh. Các đoạn có độ dài từ \DaiMin{} đến \DaiMax{} giây, trung vị \TrungViDai{} giây. Bảng~\ref{tab:dulieu}
+và Bảng~\ref{tab:nhom} tóm tắt phân bố dữ liệu.
+
+\bang{Phân bố số đoạn theo cảm xúc.}{tab:dulieu}{\BangDuLieu}
+\bang{Phân bố theo giới tính và vùng miền của giọng nói. Một số mã người nói mang nhiều hơn một nhãn giới tính hoặc
+vùng miền, nên tổng số người nói theo nhóm lớn hơn \NNguoi.}{tab:nhom}{\BangNhom}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{du_lieu.pdf}
+\caption{(a) Phân bố cảm xúc, tách theo người nói 0 và các người nói còn lại; (b) số đoạn của từng người nói.}
+\label{fig:dulieu}
+\end{figure}
+
+\section{Các vấn đề về chất lượng dữ liệu}
+\paragraph{Mất cân bằng người nói.} Người nói có mã 0 (nữ, giọng miền Nam) đóng góp \NDoanSpkO{} đoạn, tương ứng
+\TiLeSpkO\% bộ dữ liệu (Hình~\ref{fig:dulieu}b). Nếu người nói này rơi vào tập kiểm tra, kết quả của fold đó chủ yếu phản
+ánh một người; nếu xuất hiện ở cả hai phía, mô hình có thể học đặc trưng riêng của giọng này.
+
+\paragraph{Đoạn trùng lặp.} So khớp mã băm MD5 của nội dung âm thanh cho thấy \NTrung{} đoạn thuộc \NNhomTrung{} nhóm
+trùng lặp hoàn toàn, phần lớn thuộc lớp \emph{happy}. Trong đó có ba nhóm mà các bản sao mang nhãn khác nhau; do không
+xác định được nhãn đúng, \NXungDot{} đoạn này bị loại khỏi mọi giao thức có xử lý bản trùng.
+
+\section{Giao thức chia dữ liệu}\label{sec:giaothuc}
+Bốn giao thức được sử dụng (Hình~\ref{fig:giaothuc}); mỗi giao thức gồm năm fold và được lặp với ba seed (0, 1, 2):
+\begin{itemize}
+  \item \textbf{PB} (giao thức chính): chia theo người nói, mỗi người nói chỉ thuộc một fold; các đoạn trùng luôn thuộc
+        cùng fold; người nói 0 luôn ở tập huấn luyện. Tập kiểm tra gộp qua năm fold gồm \NTest{} đoạn của
+        \NNguoiKhac{} người nói.
+  \item \textbf{PC}: giống PB nhưng loại người nói 0 khỏi tập huấn luyện; tập kiểm tra giống PB, dùng để đo ảnh hưởng
+        của người nói chiếm đa số.
+  \item \textbf{PA}: chia ngẫu nhiên có phân tầng theo nhãn; các đoạn trùng thuộc cùng fold, nhưng cùng một người nói có
+        thể xuất hiện ở cả tập huấn luyện và tập kiểm tra.
+  \item \textbf{PN}: chia ngẫu nhiên ``ngây thơ'' theo từng đoạn, không xử lý bản trùng; chỉ dùng để định lượng mức sai
+        lệch.
+\end{itemize}
+Tập validation (khoảng 20\% phần huấn luyện, phân tầng theo nhãn) được tách ra từ phần huấn luyện của mỗi fold và được dùng
+để chọn tham số và dừng sớm. Ở PB và PC, tập validation cũng được chia theo người nói và không chứa người nói 0. Tập
+kiểm tra không được dùng cho bất kỳ quyết định nào trong quá trình huấn luyện.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{giao_thuc.png}
+\caption{Minh họa bốn giao thức chia. Mỗi chấm là một đoạn, màu biểu thị người nói; ô vuông đỏ đậm biểu thị một cặp
+đoạn trùng lặp.}
+\label{fig:giaothuc}
+\end{figure}
+
+\section{Các điều kiện suy giảm tín hiệu}\label{sec:dieukien}
+Mô hình luôn được huấn luyện trên âm thanh sạch, sau đó được đánh giá trên âm thanh sạch và 13 điều kiện suy giảm
+(Bảng~\ref{tab:dieukien}). Mỗi phép suy giảm được tạo bằng bộ sinh số ngẫu nhiên gắn với mã đoạn và điều kiện, nên kết
+quả tái lập được.
+
+\begin{table}[H]\centering\small
+\caption{Các điều kiện đánh giá.}\label{tab:dieukien}
+\begin{tabular}{lll}
+\toprule
+Nhóm & Điều kiện & Cách tạo \\ \midrule
+Nhiễu trắng & SNR 20, 10, 5, 0 dB & nhiễu Gauss trắng, chỉnh theo SNR \\
+Nhiễu môi trường & SNR 20, 10, 5, 0 dB & DEMAND~\cite{demand}: bếp, phòng khách, văn phòng, \\
+ & & căng-tin, đường phố, xe buýt (kênh 1, đoạn ngẫu nhiên) \\
+Nén có mất mát & MP3 64, 32, 16 kbps & mã hóa CBR bằng libmp3lame (ffmpeg), giải mã lại \\
+Tần số lấy mẫu & 8 kHz, 4 kHz & lọc bỏ dải trên $f_s/2$ mới, đưa về 16 kHz \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Để so sánh độ bền giữa các phương pháp có mức hiệu năng ban đầu khác nhau, nghiên cứu sử dụng thêm tỉ lệ phần trên mức
+ngẫu nhiên được giữ lại,
+\begin{equation}
+  R(c) = \frac{\mathrm{UA}(c) - 25}{\mathrm{UA}(\text{sạch}) - 25} \times 100\%.
+\end{equation}
+
+% ================================================================== CHƯƠNG 4
+\chapter{Phương pháp}\label{chap:phuongphap}
+
+\section{Khung thí nghiệm chung}
+Ba phương pháp chỉ khác nhau ở bước biểu diễn và bộ phân loại (Hình~\ref{fig:quytrinh}). Các bước còn lại dùng chung:
+cùng các fold, tham số được chọn theo UA trên tập validation, các bộ chuẩn hóa chỉ học thống kê trên tập huấn luyện, và
+dự đoán trên từng đoạn kiểm tra được lưu lại để thực hiện kiểm định ghép cặp. Đặc trưng của mỗi điều kiện được trích một
+lần và lưu đệm. Hình~\ref{fig:bieudien} minh họa cùng một đoạn âm thanh dưới các dạng biểu diễn.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{quy_trinh.pdf}
+\caption{Khung thí nghiệm chung của ba phương pháp.}
+\label{fig:quytrinh}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.5\linewidth]{bieu_dien.png}
+\caption{Một đoạn \emph{angry} trong ViSEC dưới bốn dạng: dạng sóng, MFCC (chuẩn hóa theo từng hệ số), ảnh log-mel đầu
+vào của PP2, và biểu diễn 13 lớp của wav2vec2 (160 trên 768 chiều).}
+\label{fig:bieudien}
+\end{figure}
+
+\section{PP1: Đặc trưng thủ công và SVM}
+Ba khối đặc trưng được trích từ mỗi đoạn: (i) MFCC 40 hệ số kèm $\Delta$ và $\Delta\Delta$ (khung 25~ms, bước 10~ms),
+tóm tắt bằng trung bình và độ lệch chuẩn thành vector 240 chiều; (ii) 88 đặc trưng eGeMAPSv02 mức đoạn; (iii) 8 thống kê
+cao độ từ pYIN trong khoảng 60--500~Hz (trung vị theo thang log, độ lệch chuẩn, phân vị 5 và 95, biên độ, độ dốc, biến
+thiên trung bình theo nửa cung, và tỉ lệ khung hữu thanh). Bộ phân loại là SVM nhân RBF với trọng số lớp cân bằng; tham
+số $C \in \{\CGridSVM\}$ được chọn trên tập validation, sau đó mô hình được huấn luyện lại trên tập huấn luyện và
+validation. Xác suất đầu ra được hiệu chỉnh bằng phương pháp sigmoid.
+
+\section{PP2: Ảnh phổ log-mel và CNN}
+Đầu vào là ảnh log-mel 64 dải $\times$ 400 khung (4~giây). Đoạn dài hơn được cắt lấy 4~giây ở giữa; đoạn ngắn hơn được
+lặp lại cho đủ độ dài để phép gộp trung bình không bị pha loãng bởi phần đệm. Mỗi dải mel được chuẩn hóa bằng trung bình và
+độ lệch chuẩn của tập huấn luyện. Mạng gồm ba khối Conv--BatchNorm--ReLU--MaxPool với 16, 32, 64 kênh, tiếp theo là gộp
+trung bình toàn cục, Dropout 0,3 và một lớp tuyến tính, tổng cộng khoảng 24 nghìn tham số. Kích thước nhỏ được chọn có chủ
+đích: ở giao thức PB, mỗi fold có trung bình \NTrainPB{} đoạn huấn luyện, trong đó \NDoanSpkO{} đoạn thuộc người nói 0 và
+chỉ khoảng \NTrainPBOther{} đoạn thuộc các người nói khác.
+
+Mạng được huấn luyện bằng AdamW (tốc độ học $10^{-3}$, weight decay $10^{-4}$, lịch cosine), hàm mất mát cross-entropy có
+trọng số lớp, kích thước lô \PPTwoBatch, tối đa \PPTwoEpochs{} epoch, dừng sớm sau \PPTwoPatience{} epoch không cải thiện
+UA validation và giữ trọng số tốt nhất. Hai biến thể đối chứng gồm: thêm SpecAugment (mỗi ảnh che một dải tối đa 8 dải
+mel và một đoạn tối đa 40 khung) và mạng rộng gấp đôi số kênh ở mỗi khối (32--64--128, khoảng 94 nghìn tham số). Các tham
+số huấn luyện được cố định sau khi quan sát UA validation dao động mạnh giữa các epoch, trước khi xem kết quả kiểm tra.
+
+\section{PP3: Mô hình học sẵn và bộ phân loại nhỏ}
+Hai mô hình được giữ nguyên trọng số: \url{nguyenvulebinh/wav2vec2-base-vi} và bộ mã hóa của
+\url{vinai/PhoWhisper-small}. Với mỗi đoạn, trạng thái ẩn của 13 lớp (đầu vào khối Transformer và 12 lớp) được gộp
+trung bình theo thời gian thành ma trận $13 \times 768$. Do Whisper luôn đệm đầu vào đến 30~giây, chỉ các khung ứng với
+phần âm thanh thật được đưa vào phép gộp.
+
+Hai loại bộ phân loại được sử dụng: (i) hồi quy logistic trên từng lớp riêng lẻ (chuẩn hóa theo tập huấn luyện, trọng
+số lớp cân bằng, $C \in \{\CGridLR\}$ chọn trên validation rồi huấn luyện lại trên tập huấn luyện và validation),
+dùng để khảo sát theo lớp; (ii) một MLP 768--256--4
+(ReLU, Dropout 0,3) nhận tổng có trọng số của 13 lớp với trọng số softmax học được (ký hiệu ``wavg''). Tốc độ học của các
+tham số trọng số lớp được nhân 50 lần so với phần còn lại để chúng thay đổi đáng kể trong quá trình huấn luyện. MLP được
+huấn luyện tối đa \PPThreeEpochs{} epoch với dừng sớm sau \PPThreePatience{} epoch.
+
+\section{Cài đặt}
+Thí nghiệm được cài đặt bằng Python~3.13 với PyTorch~\cite{pytorch}, scikit-learn~\cite{sklearn}, librosa~\cite{librosa}
+và openSMILE~\cite{opensmile}, chạy trên GPU NVIDIA RTX~2050 (4~GB). Thời gian trích biểu diễn trung bình là khoảng
+0,04~giây mỗi đoạn với wav2vec2 và 0,23~giây mỗi đoạn với PhoWhisper; huấn luyện PP2 mất khoảng 4--5 phút mỗi fold.
+
+% ================================================================== CHƯƠNG 5
+\chapter{Kết quả}\label{chap:ketqua}
+Nếu không ghi khác, kết quả dưới đây dùng giao thức PB và là trung bình của 3 seed $\times$ 5 fold; khoảng tin cậy 95\%
+được ước lượng bằng bootstrap theo người nói (mục~\ref{sec:dodo}).
+
+\section{So sánh trên âm thanh sạch (CH1)}
+Bảng~\ref{tab:sach} và Hình~\ref{fig:sach} trình bày kết quả của toàn bộ cấu hình. Hai cấu hình PP3 đạt UA cao nhất:
+\UAwhisper\% với PhoWhisper và \UAwav\% với wav2vec2. Trong PP1, MFCC đạt \UAmfcc\% và eGeMAPS đạt \UAegemaps\%; hiệu
+giữa hai cấu hình là \DegemapsMfcc{} điểm (\CIegemapsMfccD), không có ý nghĩa thống kê. PP2 đạt \UAlogmel\%. Chỉ dùng 8 thống kê cao độ cho UA \UApitch\%, cao hơn mức ngẫu nhiên nhưng thấp hơn
+các cấu hình còn lại. Độ lệch chuẩn giữa các seed của mọi cấu hình không vượt quá \SdMaxClean{} điểm.
+
+\bang{Kết quả trên âm thanh sạch, giao thức PB (UA, WA, F1 tính bằng \%).}{tab:sach}{\BangSach}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{ket_qua_sach.pdf}
+\caption{UA trên âm thanh sạch, giao thức PB; vạch đen là khoảng tin cậy 95\%.}
+\label{fig:sach}
+\end{figure}
+
+Bảng~\ref{tab:cap} trình bày các so sánh ghép cặp. PhoWhisper cao hơn MFCC \DmfccWhisper{} điểm (CI 95\%:
+\CImfccWhisperD) và cao hơn log-mel CNN \DlogmelWhisper{} điểm (\CIlogmelWhisperD). MFCC cao hơn log-mel CNN
+\DmfccLogmel{} điểm (\CImfccLogmelD). Ngược lại, hiệu giữa PhoWhisper và wav2vec2 là \DwavWhisper{} điểm với khoảng tin
+cậy \CIwavWhisperD{} chứa 0, nên dữ liệu hiện có không đủ để kết luận mô hình nào tốt hơn trên âm thanh sạch. Đáng chú ý,
+kiểm định McNemar cho $p = \PMwavWhisper$ ở cặp này, nhỏ hơn đáng kể so với $p = \PwavWhisper$ của bootstrap theo người
+nói; sự chênh lệch này phù hợp với việc McNemar bỏ qua tương quan giữa các đoạn của cùng một người nói.
+
+\bang{So sánh ghép cặp trên cùng các đoạn kiểm tra (gộp 3 seed). $\Delta$UA = UA(B) $-$ UA(A).}{tab:cap}{\BangCap}
+
+\section{Ảnh hưởng của cách chia dữ liệu (CH2)}\label{sec:kq-giaothuc}
+Bảng~\ref{tab:giaothuc} và Hình~\ref{fig:thoiphong} so sánh bốn giao thức. Khi cho phép cùng người nói xuất hiện ở cả
+tập huấn luyện và tập kiểm tra (PA so với PB), UA tăng từ \InflSpkMin{} đến \InflSpkMax{} điểm tùy cấu hình; mức tăng lớn
+nhất thuộc về PP2 và nhỏ nhất thuộc về wav2vec2. Khi đồng thời không xử lý bản trùng (PN so với PA), UA tăng thêm từ
+\InflDupMin{} đến \InflDupMax{} điểm. Như vậy, nếu áp dụng cách chia ngẫu nhiên thông thường, UA của MFCC được báo cáo là
+\UAmfccPN\% thay vì \UAmfcc\% khi đánh giá trên người nói mới. Hiệu PC $-$ PB nằm trong khoảng \PCMin{} đến \PCMax{}
+điểm, dù tập huấn luyện của PC (trung bình \NTrainPC{} đoạn) chỉ bằng khoảng \TiLeTrainPC\% tập huấn luyện của PB
+(\NTrainPB{} đoạn). Như vậy, \NDoanSpkO{} đoạn của người nói 0 gần như không đóng góp vào khả năng nhận diện trên các
+người nói khác; điều này gợi ý rằng sự đa dạng người nói quan trọng hơn số lượng đoạn đối với bài toán độc lập người nói.
+
+\bang{UA (\%) theo giao thức chia. PB và PC dùng cùng tập kiểm tra.}{tab:giaothuc}{\BangGiaoThuc}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{thoi_phong.pdf}
+\caption{Phân rã UA khi chia ngây thơ (PN) thành phần đo theo người nói (PB), phần tăng do người nói xuất hiện ở hai
+phía (PA $-$ PB) và phần tăng do bản trùng (PN $-$ PA).}
+\label{fig:thoiphong}
+\end{figure}
+
+\section{Phân tích theo lớp của mô hình học sẵn (CH3)}
+Hình~\ref{fig:theolop} và Bảng~\ref{tab:lop} trình bày UA của hồi quy logistic trên từng lớp. Với wav2vec2, UA tăng từ
+\WavFirst\% ở lớp 0 lên \WavBest\% ở lớp \WavBestLayer, sau đó giảm xuống \WavLast\% ở lớp cuối, tức thấp hơn \WavDrop{}
+điểm so với lớp tốt nhất. Với PhoWhisper, UA đạt mức \WhisperSixToEnd\% từ lớp 6 đến lớp cuối, cao nhất ở lớp
+\WhisperBestLayer{} (\WhisperBest\%). Độ lệch chuẩn giữa ba seed không vượt quá \LayerSdMax{} điểm ở mọi lớp.
+
+Trọng số lớp mà MLP tự học cho kết quả nhất quán với khảo sát trên từng lớp đối với wav2vec2: trọng số lớn nhất rơi vào
+lớp \WavWeightTopLayer{} (\WavWeightTop), và các lớp 11--12 nhận trọng số gần 0. Với PhoWhisper, trọng số phân tán hơn,
+lớn nhất ở lớp \WhisperWeightTopLayer{} (\WhisperWeightTop). Do \texttt{wav2vec2-base-vi} chỉ được huấn luyện tự giám sát, sự suy giảm ở các lớp cuối phù
+hợp với phân tích theo lớp của wav2vec~2.0 trong~\cite{pasad2021}, theo đó các lớp cuối chuyên biệt cho mục tiêu huấn
+luyện trước và mang ít thông tin hữu ích cho tác vụ hạ nguồn hơn các lớp giữa. Nghiên cứu này không kiểm chứng trực tiếp
+cơ chế đó.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{theo_lop.pdf}
+\caption{(a) UA theo lớp (vùng tô: $\pm$ một độ lệch chuẩn giữa 3 seed); (b) trọng số lớp do MLP tự học.}
+\label{fig:theolop}
+\end{figure}
+
+\bang{UA (\%, trung bình $\pm$ độ lệch chuẩn qua 3 seed) theo lớp và trọng số lớp học được.}{tab:lop}{\BangLop}
+
+\section{Đặc trưng cao độ và các biến thể đối chứng (CH4)}
+Bảng~\ref{tab:ablation} cho thấy không biến thể nào tạo ra khác biệt có ý nghĩa thống kê. Bổ sung 8 thống kê cao độ vào
+MFCC thay đổi UA \DmfccPitch{} điểm (\CImfccPitchD), vào eGeMAPS thay đổi \DegemapsPitch{} điểm (\CIegemapsPitchD). Đối
+với PP2, SpecAugment thay đổi \Dspecaug{} điểm (\CIspecaugD) và mạng rộng hơn thay đổi \Dwide{} điểm (\CIwideD). Một cách
+giải thích hợp lý cho kết quả của cao độ là eGeMAPS đã chứa các đặc trưng $F_0$, và MFCC kèm $\Delta$ đã mang một phần
+thông tin ngữ điệu; do đó thống kê cao độ ở mức đoạn không bổ sung thêm thông tin phân biệt. Kết quả này không loại trừ
+khả năng các cách biểu diễn cao độ chi tiết hơn (chẳng hạn theo từng âm tiết) có ích.
+
+\bang{Ảnh hưởng của các biến thể so với cấu hình gốc tương ứng.}{tab:ablation}{\BangAblation}
+
+\section{Độ bền khi tín hiệu bị suy giảm (CH5)}
+Hình~\ref{fig:doben} và Bảng~\ref{tab:doben} trình bày UA trong 14 điều kiện; Bảng~\ref{tab:giulai} trình bày tỉ lệ giữ lại
+$R$. Một số quan sát chính:
+\begin{itemize}
+  \item \emph{Nhiễu}: ở cùng mức SNR, nhiễu trắng làm giảm UA nhiều hơn nhiễu môi trường. Ở 0~dB, MFCC giữ lại
+        \KeepmfccSnrZero\% với nhiễu trắng và \KeepmfccEnvZero\% với nhiễu DEMAND. Hai mô hình học sẵn giữ lại
+        \KeepwhisperEnvZero\% (PhoWhisper) và \KeepwavEnvZero\% (wav2vec2) ở nhiễu DEMAND 0~dB, so với
+        \KeepmfccEnvZero\% (MFCC), \KeepegemapsEnvZero\% (eGeMAPS) và \KeeplogmelEnvZero\% (log-mel CNN).
+  \item \emph{Nén MP3}: ở 32~kbps, hai mô hình học sẵn giữ lại \KeepwavMpThirtyTwo\% (wav2vec2) và
+        \KeepwhisperMpThirtyTwo\% (PhoWhisper), còn MFCC giữ lại \KeepmfccMpThirtyTwo\%. Ở 16~kbps, MFCC giảm còn \UAmfccMpSixteen\%
+        ($R = \KeepmfccMpSixteen\%$), trong khi wav2vec2 giữ lại \KeepwavMpSixteen\%.
+  \item \emph{Tần số lấy mẫu}: hạ xuống 4~kHz (chỉ còn dải dưới 2~kHz) làm giảm UA của mọi cấu hình; tỉ lệ giữ lại nằm
+        trong khoảng từ \KeeplogmelSrFour\% (log-mel CNN) đến \KeepwavSrFour\% (wav2vec2).
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{do_ben.pdf}
+\caption{UA theo mức suy giảm tín hiệu. Đường chấm ngang là mức ngẫu nhiên 25\%.}
+\label{fig:doben}
+\end{figure}
+
+\bang{UA (\%) theo điều kiện đánh giá.}{tab:doben}{\BangDoBen}
+\bang{Tỉ lệ phần trên mức ngẫu nhiên được giữ lại $R$ (\%).}{tab:giulai}{\BangGiuLai}
+
+Bảng~\ref{tab:capdoben} so sánh ghép cặp hai mô hình học sẵn theo từng điều kiện. Hiệu PhoWhisper $-$ wav2vec2 có ý nghĩa
+thống kê và dương ở các mức nhiễu môi trường từ 10~dB trở xuống (ví dụ \DwavWhisperEnvZero{} điểm ở 0~dB,
+\CIwavWhisperEnvZeroD) và ở nhiễu trắng 20~dB, nhưng âm ở MP3 16~kbps (\DwavWhisperMpSixteen{} điểm,
+\CIwavWhisperMpSixteenD). Ở các điều kiện còn lại, khoảng tin cậy chứa 0. Do đó, thứ tự giữa
+hai mô hình phụ thuộc vào loại suy giảm của kênh truyền.
+
+\bang{So sánh ghép cặp PhoWhisper và wav2vec2 theo từng điều kiện.}{tab:capdoben}{\BangCapDoBen}
+
+\section{Phân tích lỗi}
+Hình~\ref{fig:nhamlan} là ma trận nhầm lẫn của PhoWhisper. Độ phủ của \emph{angry} (\RecAngry\%) và \emph{sad}
+(\RecSad\%) cao hơn \emph{happy} (\RecHappy\%) và \emph{neutral} (\RecNeutral\%). Nhầm lẫn lớn nhất là \emph{happy} bị dự
+đoán thành \emph{neutral} (\HappyAsNeutral\%) và chiều ngược lại (\NeutralAsHappy\%). Ở cả năm cấu hình,
+\emph{happy} là lớp có độ phủ thấp nhất (Bảng~\ref{tab:recall}), gợi ý rằng lớp này khó phân biệt về mặt âm học trong
+ViSEC. So với MFCC, phần chênh lệch lớn nhất của PP3 nằm ở hai lớp \emph{sad} và \emph{happy}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{nham_lan.pdf}
+\caption{Ma trận nhầm lẫn (\%, chuẩn hóa theo hàng) của PhoWhisper, giao thức PB, gộp 3 seed.}
+\label{fig:nhamlan}
+\end{figure}
+
+\bang{Độ phủ (\%) theo lớp, giao thức PB, âm thanh sạch.}{tab:recall}{\BangRecall}
+
+Theo nhóm người nói (Bảng~\ref{tab:nhomua}), UA của giọng miền Trung (\UAmid\%) thấp hơn miền Bắc (\UAnorth\%) và miền
+Nam (\UAsouth\%); tuy nhiên nhóm miền Trung chỉ gồm \SpkMid{} người nói nên chênh lệch này cần được kiểm chứng trên dữ
+liệu lớn hơn. Chênh lệch giữa giọng nữ (\UAfemale\%) và nam (\UAmale\%) nhỏ.
+
+\bang{UA (\%) của PhoWhisper theo nhóm người nói trong tập kiểm tra PB.}{tab:nhomua}{\BangNhomUA}
+
+% ================================================================== CHƯƠNG 6
+\chapter{Thảo luận}\label{chap:thaoluan}
+
+\section{Trả lời các câu hỏi nghiên cứu}
+\textbf{CH1.} Với đánh giá độc lập người nói, biểu diễn từ mô hình học sẵn cho UA cao hơn đặc trưng thủ công và ảnh phổ
+kết hợp CNN với khác biệt có ý nghĩa thống kê. Một nguyên nhân khả dĩ là các mô hình này được huấn luyện trước trên lượng
+dữ liệu tiếng nói lớn hơn nhiều so với ViSEC. Việc CNN học từ đầu cho UA thấp hơn MFCC kết hợp SVM, kể cả khi tăng dung
+lượng mạng hoặc dùng SpecAugment, phù hợp với nhận định rằng khoảng \NTrainPB{} đoạn huấn luyện, hơn một nửa từ một
+người nói, chưa đủ để học biểu diễn từ đầu.
+
+\textbf{CH2.} Cách chia dữ liệu ảnh hưởng đến kết quả đo ở mức tương đương hoặc lớn hơn khác biệt giữa nhiều phương pháp.
+Kết quả trên giao thức ngẫu nhiên vì vậy không nên được so sánh trực tiếp với kết quả trên giao thức theo người nói.
+
+\textbf{CH3.} Với wav2vec2, các lớp giữa chứa nhiều thông tin cảm xúc hơn lớp cuối; với PhoWhisper, các lớp từ 6 trở đi
+cho kết quả tương đương nhau. Tổng có trọng số các lớp cho kết quả ngang với lớp tốt nhất, nên là lựa chọn phù hợp khi
+không khảo sát từng lớp.
+
+\textbf{CH4.} Thống kê cao độ ở mức đoạn không cải thiện kết quả khi đã có MFCC hoặc eGeMAPS.
+
+\textbf{CH5.} Biểu diễn học sẵn có độ bền cao hơn trong phần lớn các điều kiện; thứ tự giữa hai mô hình học sẵn thay đổi
+theo loại suy giảm (nhiễu môi trường so với nén MP3 tốc độ bit thấp).
+
+\section{Cấu hình đề xuất}
+Dựa trên kết quả, cấu hình được đề xuất cho bài toán là biểu diễn từ mô hình học sẵn giữ nguyên trọng số, kết hợp tổng
+có trọng số các lớp và một MLP nhỏ. Cấu hình này chỉ cần huấn luyện bộ phân loại (khoảng 0,2 triệu tham số), phù hợp
+với GPU 4~GB. Việc lựa chọn giữa PhoWhisper và wav2vec2 nên căn cứ vào kênh truyền dự kiến: PhoWhisper cho kết quả tốt
+hơn khi có nhiễu môi trường, còn wav2vec2 ổn định hơn khi âm thanh bị nén mạnh. Về chi phí, PhoWhisper cần thời gian
+trích biểu diễn gấp khoảng 5,6 lần so với wav2vec2 do luôn xử lý đầu vào 30~giây.
+
+\section{Liên hệ với nội dung môn học}
+Các kết quả về độ bền minh họa trực tiếp các khái niệm của môn Tính toán đa phương tiện. Hạ tần số lấy mẫu loại bỏ dải tần
+cao theo định lý Nyquist và làm giảm UA của mọi biểu diễn. Nén MP3 ở tốc độ bit thấp làm thay đổi đường bao phổ; ở 16~kbps,
+MFCC, vốn là đặc trưng mô tả trực tiếp đường bao phổ, chỉ giữ lại \KeepmfccMpSixteen\%, trong khi wav2vec2 giữ lại
+\KeepwavMpSixteen\% và PhoWhisper giữ lại \KeepwhisperMpSixteen\%. Như vậy, mức nhạy với nén có mất mát khác nhau ngay cả
+giữa hai mô hình học sẵn.
+
+\section{Các yếu tố ảnh hưởng đến tính hợp lệ}
+\begin{itemize}
+  \item \emph{Một bộ dữ liệu}: mọi kết luận dựa trên ViSEC, với các đoạn ngắn (trung vị \TrungViDai{} giây); khả năng
+        tổng quát hóa sang dữ liệu khác chưa được kiểm chứng.
+  \item \emph{Chất lượng nhãn}: nhãn gốc chưa được kiểm tra lại bằng người nghe độc lập; nhầm lẫn giữa \emph{happy} và
+        \emph{neutral} có thể một phần xuất phát từ nhãn.
+  \item \emph{So sánh nhiều cặp}: các khoảng tin cậy không được hiệu chỉnh cho nhiều phép so sánh. Các kết luận chính
+        (PP3 so với PP1, PP2) có khoảng tin cậy cách xa 0 nên ít chịu ảnh hưởng; các khác biệt nhỏ ở Bảng~\ref{tab:capdoben}
+        cần được diễn giải thận trọng.
+  \item \emph{Mô phỏng suy giảm}: nhiễu được cộng nhân tạo và nén MP3 được thực hiện bằng một bộ mã hóa; điều kiện thu âm
+        thực tế (vang phòng, micro khác nhau) chưa được xét.
+  \item \emph{So sánh với công trình gốc}: báo cáo chưa đối chiếu trực tiếp với kết quả của bài báo ViSEC~\cite{visec2024}
+        do khác biệt về giao thức đánh giá; như mục~\ref{sec:kq-giaothuc} cho thấy, giao thức có thể làm kết quả chênh lệch đáng kể.
+\end{itemize}
+
+% ================================================================== CHƯƠNG 7
+\chapter{Kết luận và hướng phát triển}\label{chap:ketluan}
+Đồ án đã so sánh ba cách biểu diễn âm thanh cho bài toán nhận diện cảm xúc giọng nói tiếng Việt trong một khung thí
+nghiệm thống nhất, với giao thức đánh giá độc lập người nói và kiểm định thống kê theo người nói. Kết quả cho thấy biểu
+diễn từ mô hình học sẵn đạt UA \UAwhisper\% (PhoWhisper) và \UAwav\% (wav2vec2), cao hơn đặc trưng thủ công khoảng
+\DmfccWhisper{} điểm, và giữ lại phần lớn hiệu năng trong điều kiện nhiễu. Nghiên cứu cũng định lượng được mức sai lệch do
+cách chia dữ liệu (\InflSpkMin--\InflSpkMax{} điểm do người nói, thêm \InflDupMin--\InflDupMax{} điểm do bản trùng), ghi
+nhận rằng \NDoanSpkO{} đoạn của người nói chiếm đa số gần như không cải thiện kết quả trên người nói mới, xác định được
+vùng lớp phù hợp của wav2vec2, và ghi nhận rằng đặc trưng cao độ ở mức đoạn không bổ sung thông tin cho bài toán này.
+
+Các hướng phát triển gồm: tinh chỉnh một phần các lớp trên của mô hình học sẵn; huấn luyện với dữ liệu tăng cường bằng nhiễu
+và nén để cải thiện độ bền; kiểm tra lại chất lượng nhãn bằng gán nhãn độc lập; đánh giá trên các bộ dữ liệu tiếng Việt
+khác; kết hợp thông tin nội dung lời nói với thông tin giọng nói; và đánh giá mô hình chuyên biệt cho cảm xúc như
+emotion2vec.
+
+% ================================================================== TÀI LIỆU THAM KHẢO
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibitem{visec2024} Pham Viet Thanh et al., ``A Robust Pitch-Fusion Model for Speech Emotion Recognition in Tonal
+  Languages,'' in \emph{Proc. IEEE ICASSP}, 2024, pp. 12386--12390, doi: 10.1109/ICASSP48485.2024.10448373.
+\bibitem{schuller2018} B. W. Schuller, ``Speech Emotion Recognition: Two Decades in a Nutshell, Benchmarks, and Ongoing
+  Trends,'' \emph{Communications of the ACM}, vol. 61, no. 5, pp. 90--99, 2018.
+\bibitem{li2004} Z.-N. Li and M. S. Drew, \emph{Fundamentals of Multimedia}. Pearson Prentice Hall, 2004.
+\bibitem{davis1980} S. Davis and P. Mermelstein, ``Comparison of Parametric Representations for Monosyllabic Word
+  Recognition in Continuously Spoken Sentences,'' \emph{IEEE Trans. Acoustics, Speech, and Signal Processing}, vol. 28,
+  no. 4, pp. 357--366, 1980.
+\bibitem{eyben2016} F. Eyben et al., ``The Geneva Minimalistic Acoustic Parameter Set (GeMAPS) for Voice Research and
+  Affective Computing,'' \emph{IEEE Trans. Affective Computing}, vol. 7, no. 2, pp. 190--202, 2016.
+\bibitem{opensmile} F. Eyben, M. Wöllmer, and B. Schuller, ``openSMILE: The Munich Versatile and Fast Open-Source Audio
+  Feature Extractor,'' in \emph{Proc. ACM Multimedia}, 2010, pp. 1459--1462.
+\bibitem{pyin} M. Mauch and S. Dixon, ``pYIN: A Fundamental Frequency Estimator Using Probabilistic Threshold
+  Distributions,'' in \emph{Proc. IEEE ICASSP}, 2014, pp. 659--663.
+\bibitem{specaug} D. S. Park et al., ``SpecAugment: A Simple Data Augmentation Method for Automatic Speech
+  Recognition,'' in \emph{Proc. Interspeech}, 2019, pp. 2613--2617.
+\bibitem{wav2vec2} A. Baevski, Y. Zhou, A. Mohamed, and M. Auli, ``wav2vec 2.0: A Framework for Self-Supervised Learning
+  of Speech Representations,'' in \emph{Advances in Neural Information Processing Systems}, 2020.
+\bibitem{w2v2vi} Nguyen Vu Le Binh, ``wav2vec2-base-vi,'' Hugging Face model repository,
+  \url{https://huggingface.co/nguyenvulebinh/wav2vec2-base-vi}.
+\bibitem{whisper} A. Radford et al., ``Robust Speech Recognition via Large-Scale Weak Supervision,'' in \emph{Proc.
+  ICML}, 2023.
+\bibitem{phowhisper} T.-T. Le, L. T. Nguyen, and D. Q. Nguyen, ``PhoWhisper: Automatic Speech Recognition for
+  Vietnamese,'' in \emph{ICLR Tiny Papers}, 2024.
+\bibitem{superb} S. Yang et al., ``SUPERB: Speech Processing Universal PERformance Benchmark,'' in \emph{Proc.
+  Interspeech}, 2021.
+\bibitem{pasad2021} A. Pasad, J.-C. Chou, and K. Livescu, ``Layer-wise Analysis of a Self-supervised Speech
+  Representation Model,'' in \emph{Proc. IEEE ASRU}, 2021.
+\bibitem{pepino2021} L. Pepino, P. Riera, and L. Ferrer, ``Emotion Recognition from Speech Using wav2vec 2.0
+  Embeddings,'' in \emph{Proc. Interspeech}, 2021.
+\bibitem{demand} J. Thiemann, N. Ito, and E. Vincent, ``The Diverse Environments Multi-channel Acoustic Noise Database
+  (DEMAND),'' in \emph{Proc. Meetings on Acoustics}, vol. 19, 2013.
+\bibitem{efron1993} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\bibitem{mcnemar1947} Q. McNemar, ``Note on the Sampling Error of the Difference between Correlated Proportions or
+  Percentages,'' \emph{Psychometrika}, vol. 12, no. 2, pp. 153--157, 1947.
+\bibitem{pytorch} A. Paszke et al., ``PyTorch: An Imperative Style, High-Performance Deep Learning Library,'' in
+  \emph{Advances in Neural Information Processing Systems}, 2019.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \emph{Journal of Machine Learning
+  Research}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{librosa} B. McFee et al., ``librosa: Audio and Music Signal Analysis in Python,'' in \emph{Proc. Python in
+  Science Conference}, 2015.
+\end{thebibliography}
+
+% ================================================================== PHỤ LỤC
+\appendix
+\chapter{Tái lập kết quả}\label{app:taolap}
+Mã nguồn nằm trong thư mục \texttt{cs232\_doan\_SER}. Toàn bộ thí nghiệm được điều khiển qua một lệnh duy nhất
+\texttt{run.py}; mỗi phương pháp chỉ cài đặt hai hàm \texttt{features()} và \texttt{train()}, còn việc chia fold, lặp qua
+điều kiện, lưu dự đoán và tính độ đo dùng chung trong \texttt{ser/experiment.py}.
+
+\begin{table}[H]\centering\small
+\caption{Các lệnh tái lập chính.}
+\begin{tabular}{ll}
+\toprule
+Mục đích & Lệnh \\ \midrule
+Chuẩn bị dữ liệu, chia fold & \texttt{python run.py prepare} \\
+Tải nhiễu DEMAND & \texttt{python run.py noise} \\
+Kiểm tra dữ liệu và nơi lưu trữ & \texttt{python run.py info} \\
+PP1 / PP2 / PP3 & \texttt{python run.py pp1 --config mfcc --conditions all} \\
+Đổi giao thức & thêm \texttt{--protocol PA PB PC PN} \\
+Tổng hợp kết quả & \texttt{python run.py report} \\
+Kiểm thử tự động & \texttt{python -m pytest -q} \\
+Hình, bảng của báo cáo này & \texttt{python bao\_cao/build.py --latex} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mọi kết quả trong báo cáo được sinh từ \texttt{results/runs.csv} và các tệp dự đoán trong \texttt{results/preds/}; các
+con số và bảng trong báo cáo được tạo tự động từ các tệp này, nên khớp với kết quả thí nghiệm. Bộ kiểm thử tự động kiểm
+tra tính đúng của cách chia (không có người nói hoặc bản trùng nằm ở cả hai phía), tính tất định và độ chính xác SNR của
+các phép suy giảm, cũng như toàn bộ quy trình của ba phương pháp trên dữ liệu tổng hợp.
+
+\end{document}

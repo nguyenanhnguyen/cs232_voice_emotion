@@ -1,0 +1,34 @@
+    epoch tốt nhất 17/27, UA val 45.9
+  pp2/logmel_specaug PB seed 0 fold 0: train 4171 val 487 test 616 | UA clean 36.3 | 273s
+    epoch tốt nhất 9/19, UA val 49.5
+  pp2/logmel_specaug PB seed 0 fold 1: train 4161 val 502 test 611 | UA clean 43.2 | 135s
+    epoch tốt nhất 4/14, UA val 45.2
+  pp2/logmel_specaug PB seed 0 fold 2: train 4166 val 498 test 610 | UA clean 40.4 | 142s
+    epoch tốt nhất 19/29, UA val 51.9
+  pp2/logmel_specaug PB seed 0 fold 3: train 4177 val 487 test 610 | UA clean 38.6 | 290s
+    epoch tốt nhất 16/26, UA val 49.0
+  pp2/logmel_specaug PB seed 0 fold 4: train 4174 val 490 test 610 | UA clean 33.5 | 177s
+=> pp2/logmel_specaug PB s0 clean   UA 38.4 [33.9, 42.6]  WA 40.3  F1 37.6
+    epoch tốt nhất 12/22, UA val 47.4
+  pp2/logmel_specaug PB seed 1 fold 0: train 4176 val 487 test 611 | UA clean 39.8 | 194s
+    epoch tốt nhất 2/12, UA val 47.3
+  pp2/logmel_specaug PB seed 1 fold 1: train 4162 val 502 test 610 | UA clean 33.3 | 77s
+    epoch tốt nhất 5/15, UA val 39.1
+  pp2/logmel_specaug PB seed 1 fold 2: train 4164 val 500 test 610 | UA clean 46.4 | 94s
+    epoch tốt nhất 9/19, UA val 47.6
+  pp2/logmel_specaug PB seed 1 fold 3: train 4168 val 489 test 617 | UA clean 41.4 | 124s
+    epoch tốt nhất 32/40, UA val 52.0
+  pp2/logmel_specaug PB seed 1 fold 4: train 4163 val 502 test 609 | UA clean 40.0 | 486s
+=> pp2/logmel_specaug PB s1 clean   UA 40.2 [36.0, 44.0]  WA 40.3  F1 39.6
+    epoch tốt nhất 13/23, UA val 44.2
+  pp2/logmel_specaug PB seed 2 fold 0: train 4170 val 493 test 611 | UA clean 30.1 | 330s
+    epoch tốt nhất 10/20, UA val 47.8
+  pp2/logmel_specaug PB seed 2 fold 1: train 4149 val 509 test 616 | UA clean 38.7 | 294s
+    epoch tốt nhất 4/14, UA val 39.2
+  pp2/logmel_specaug PB seed 2 fold 2: train 4154 val 509 test 611 | UA clean 45.2 | 207s
+    epoch tốt nhất 20/30, UA val 52.9
+  pp2/logmel_specaug PB seed 2 fold 3: train 4174 val 490 test 610 | UA clean 43.2 | 414s
+    epoch tốt nhất 29/39, UA val 48.2
+  pp2/logmel_specaug PB seed 2 fold 4: train 4175 val 490 test 609 | UA clean 37.1 | 574s
+=> pp2/logmel_specaug PB s2 clean   UA 38.9 [33.8, 43.6]  WA 41.1  F1 37.1
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md

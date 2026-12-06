@@ -1,0 +1,12 @@
+    chọn tham số 0.01 (UA val 55.7)
+  pp3/w2v2_L5 PB seed 0 fold 0: train 4171 val 487 test 616 | UA clean 57.0 | 23s
+    chọn tham số 0.01 (UA val 59.7)
+  pp3/w2v2_L5 PB seed 0 fold 1: train 4161 val 502 test 611 | UA clean 54.4 | 8s
+    chọn tham số 0.1 (UA val 55.4)
+  pp3/w2v2_L5 PB seed 0 fold 2: train 4166 val 498 test 610 | UA clean 64.2 | 3s
+    chọn tham số 0.1 (UA val 55.7)
+  pp3/w2v2_L5 PB seed 0 fold 3: train 4177 val 487 test 610 | UA clean 57.8 | 5s
+    chọn tham số 0.1 (UA val 55.2)
+  pp3/w2v2_L5 PB seed 0 fold 4: train 4174 val 490 test 610 | UA clean 60.2 | 10s
+=> pp3/w2v2_L5 PB s0 clean   UA 58.7 [56.2, 61.2]  WA 57.5  F1 58.2
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md

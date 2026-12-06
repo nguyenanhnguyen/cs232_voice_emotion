@@ -1,0 +1,34 @@
+    chọn tham số 0.1 (UA val 45.9)
+  pp1/egemaps+pitch PB seed 0 fold 0: train 4171 val 487 test 616 | UA clean 37.5 | 22s
+    chọn tham số 1 (UA val 41.1)
+  pp1/egemaps+pitch PB seed 0 fold 1: train 4161 val 502 test 611 | UA clean 43.0 | 21s
+    chọn tham số 1 (UA val 36.5)
+  pp1/egemaps+pitch PB seed 0 fold 2: train 4166 val 498 test 610 | UA clean 49.5 | 20s
+    chọn tham số 1 (UA val 44.5)
+  pp1/egemaps+pitch PB seed 0 fold 3: train 4177 val 487 test 610 | UA clean 45.8 | 23s
+    chọn tham số 1 (UA val 40.6)
+  pp1/egemaps+pitch PB seed 0 fold 4: train 4174 val 490 test 610 | UA clean 40.3 | 22s
+=> pp1/egemaps+pitch PB s0 clean   UA 43.2 [39.1, 47.1]  WA 43.2  F1 42.3
+    chọn tham số 1 (UA val 46.8)
+  pp1/egemaps+pitch PB seed 1 fold 0: train 4176 val 487 test 611 | UA clean 41.0 | 19s
+    chọn tham số 1 (UA val 45.1)
+  pp1/egemaps+pitch PB seed 1 fold 1: train 4162 val 502 test 610 | UA clean 43.6 | 18s
+    chọn tham số 1 (UA val 36.6)
+  pp1/egemaps+pitch PB seed 1 fold 2: train 4164 val 500 test 610 | UA clean 50.4 | 18s
+    chọn tham số 1 (UA val 44.9)
+  pp1/egemaps+pitch PB seed 1 fold 3: train 4168 val 489 test 617 | UA clean 44.9 | 17s
+    chọn tham số 1 (UA val 41.3)
+  pp1/egemaps+pitch PB seed 1 fold 4: train 4163 val 502 test 609 | UA clean 40.9 | 17s
+=> pp1/egemaps+pitch PB s1 clean   UA 44.2 [40.6, 47.8]  WA 44.4  F1 43.6
+    chọn tham số 10 (UA val 45.8)
+  pp1/egemaps+pitch PB seed 2 fold 0: train 4170 val 493 test 611 | UA clean 39.9 | 18s
+    chọn tham số 1 (UA val 40.9)
+  pp1/egemaps+pitch PB seed 2 fold 1: train 4149 val 509 test 616 | UA clean 41.3 | 17s
+    chọn tham số 1 (UA val 37.1)
+  pp1/egemaps+pitch PB seed 2 fold 2: train 4154 val 509 test 611 | UA clean 51.9 | 18s
+    chọn tham số 1 (UA val 45.0)
+  pp1/egemaps+pitch PB seed 2 fold 3: train 4174 val 490 test 610 | UA clean 44.7 | 18s
+    chọn tham số 1 (UA val 40.9)
+  pp1/egemaps+pitch PB seed 2 fold 4: train 4175 val 490 test 609 | UA clean 40.5 | 17s
+=> pp1/egemaps+pitch PB s2 clean   UA 43.7 [40.2, 47.5]  WA 44.2  F1 43.1
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md

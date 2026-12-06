@@ -1,0 +1,63 @@
+$ python run.py pp3 --config whisper_wavg --protocol PN
+  [pp3_whisper/clean] trích 5 đoạn (n_jobs=1)
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 20394.60it/s]
+[transformers] [1mWhisperModel LOAD REPORT[0m from: vinai/PhoWhisper-small
+Key             | Status     |  | 
+----------------+------------+--+-
+proj_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    5/5  8s
+    epoch tốt nhất 14/22, UA val 74.9
+    trọng số các lớp: 0.00 0.00 0.00 0.00 0.01 0.43 0.02 0.29 0.01 0.00 0.00 0.00 0.22 (lớn nhất: lớp 5)
+  [pp3_whisper/clean] trích 1 đoạn (n_jobs=1)
+    1/1  1s
+  pp3/whisper_wavg PN seed 0 fold 0: train 3379 val 845 test 1056 | UA clean 73.9 | 22s
+    epoch tốt nhất 8/16, UA val 74.3
+    trọng số các lớp: 0.00 0.00 0.01 0.01 0.02 0.46 0.07 0.20 0.01 0.00 0.01 0.02 0.19 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 0 fold 1: train 3379 val 845 test 1056 | UA clean 74.8 | 11s
+    epoch tốt nhất 11/19, UA val 74.7
+    trọng số các lớp: 0.00 0.00 0.00 0.01 0.07 0.40 0.02 0.20 0.00 0.00 0.00 0.00 0.28 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 0 fold 2: train 3379 val 845 test 1056 | UA clean 75.1 | 11s
+    epoch tốt nhất 5/13, UA val 74.9
+    trọng số các lớp: 0.01 0.00 0.01 0.05 0.06 0.27 0.04 0.27 0.03 0.01 0.01 0.04 0.20 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PN seed 0 fold 3: train 3379 val 845 test 1056 | UA clean 72.2 | 8s
+    epoch tốt nhất 7/15, UA val 75.9
+    trọng số các lớp: 0.01 0.00 0.01 0.02 0.02 0.40 0.16 0.14 0.01 0.01 0.00 0.01 0.22 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 0 fold 4: train 3379 val 845 test 1056 | UA clean 76.0 | 9s
+=> pp3/whisper_wavg PN s0 clean   UA 74.4 [68.2, 77.2]  WA 74.4  F1 74.4
+    epoch tốt nhất 5/13, UA val 73.9
+    trọng số các lớp: 0.02 0.01 0.01 0.03 0.04 0.35 0.05 0.26 0.01 0.00 0.01 0.02 0.16 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 1 fold 0: train 3379 val 845 test 1056 | UA clean 71.5 | 10s
+    epoch tốt nhất 6/14, UA val 74.1
+    trọng số các lớp: 0.01 0.00 0.00 0.03 0.08 0.28 0.04 0.30 0.01 0.00 0.00 0.01 0.23 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PN seed 1 fold 1: train 3379 val 845 test 1056 | UA clean 72.2 | 8s
+    epoch tốt nhất 8/16, UA val 73.0
+    trọng số các lớp: 0.01 0.00 0.00 0.00 0.04 0.38 0.03 0.27 0.01 0.00 0.00 0.00 0.24 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 1 fold 2: train 3379 val 845 test 1056 | UA clean 72.4 | 9s
+    epoch tốt nhất 16/24, UA val 74.9
+    trọng số các lớp: 0.00 0.00 0.00 0.00 0.01 0.37 0.02 0.37 0.00 0.00 0.00 0.00 0.22 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 1 fold 3: train 3379 val 845 test 1056 | UA clean 73.4 | 15s
+    epoch tốt nhất 12/20, UA val 74.9
+    trọng số các lớp: 0.00 0.00 0.00 0.00 0.01 0.38 0.02 0.23 0.00 0.00 0.00 0.00 0.35 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 1 fold 4: train 3379 val 845 test 1056 | UA clean 73.5 | 11s
+=> pp3/whisper_wavg PN s1 clean   UA 72.6 [66.6, 75.4]  WA 72.7  F1 72.6
+    epoch tốt nhất 4/12, UA val 76.3
+    trọng số các lớp: 0.04 0.01 0.01 0.04 0.07 0.27 0.05 0.28 0.04 0.01 0.01 0.02 0.16 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PN seed 2 fold 0: train 3379 val 845 test 1056 | UA clean 73.2 | 8s
+    epoch tốt nhất 12/20, UA val 75.3
+    trọng số các lớp: 0.00 0.00 0.01 0.04 0.01 0.39 0.02 0.21 0.00 0.00 0.00 0.02 0.30 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 2 fold 1: train 3379 val 845 test 1056 | UA clean 75.0 | 11s
+    epoch tốt nhất 11/19, UA val 74.5
+    trọng số các lớp: 0.00 0.00 0.00 0.01 0.01 0.39 0.01 0.23 0.01 0.00 0.00 0.01 0.32 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 2 fold 2: train 3379 val 845 test 1056 | UA clean 74.0 | 11s
+    epoch tốt nhất 6/14, UA val 75.8
+    trọng số các lớp: 0.01 0.00 0.00 0.03 0.01 0.34 0.03 0.28 0.02 0.01 0.00 0.04 0.23 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 2 fold 3: train 3379 val 845 test 1056 | UA clean 74.2 | 8s
+    epoch tốt nhất 29/37, UA val 76.2
+    trọng số các lớp: 0.00 0.00 0.00 0.00 0.00 0.47 0.00 0.21 0.00 0.00 0.00 0.01 0.30 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PN seed 2 fold 4: train 3379 val 845 test 1056 | UA clean 75.7 | 20s
+=> pp3/whisper_wavg PN s2 clean   UA 74.4 [68.7, 77.1]  WA 74.4  F1 74.4
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
+Log: D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\logs\20261130-173452_pp3_whisper_wavg_PN_clean.log

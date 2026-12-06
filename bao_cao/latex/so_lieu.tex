@@ -1,0 +1,354 @@
+% TỰ SINH bởi bao_cao/build.py từ results/ — đừng sửa tay (sửa sẽ mất khi dựng lại).
+
+\newcommand{\SdMaxClean}{1,3}
+\newcommand{\NDoan}{5280}
+\newcommand{\NNguoi}{147}
+\newcommand{\NNguoiKhac}{146}
+\newcommand{\NDoanSpkO}{2217}
+\newcommand{\TiLeSpkO}{42,0}
+\newcommand{\NTrung}{555}
+\newcommand{\NNhomTrung}{277}
+\newcommand{\NXungDot}{6}
+\newcommand{\TrungViDai}{1,9}
+\newcommand{\DaiTB}{2,2}
+\newcommand{\DaiMax}{24,7}
+\newcommand{\DaiMin}{1,0}
+\newcommand{\NTest}{3057}
+\newcommand{\NAngry}{1466}
+\newcommand{\NHappy}{1228}
+\newcommand{\NNeutral}{1507}
+\newcommand{\NSad}{1079}
+\newcommand{\UAwhisper}{62,4}
+\newcommand{\CIwhisper}{[59,7; 65,1]}
+\newcommand{\UAwav}{60,7}
+\newcommand{\CIwav}{[58,1; 63,3]}
+\newcommand{\UAmfcc}{44,2}
+\newcommand{\CImfcc}{[41,4; 46,5]}
+\newcommand{\UAegemaps}{43,7}
+\newcommand{\CIegemaps}{[40,6; 46,9]}
+\newcommand{\UAlogmel}{39,6}
+\newcommand{\CIlogmel}{[35,4; 43,4]}
+\newcommand{\UApitch}{33,4}
+\newcommand{\CIpitch}{[30,2; 36,7]}
+\newcommand{\UAwide}{40,7}
+\newcommand{\CIwide}{[36,3; 45,0]}
+\newcommand{\UAmfccPA}{56,3}
+\newcommand{\UAegemapsPA}{56,4}
+\newcommand{\UAlogmelPA}{53,7}
+\newcommand{\UAwavPA}{68,1}
+\newcommand{\UAwhisperPA}{71,5}
+\newcommand{\UAmfccPN}{59,7}
+\newcommand{\UAegemapsPN}{59,6}
+\newcommand{\UAlogmelPN}{54,7}
+\newcommand{\UAwavPN}{70,5}
+\newcommand{\UAwhisperPN}{73,8}
+\newcommand{\UAmfccPC}{45,2}
+\newcommand{\UAegemapsPC}{43,7}
+\newcommand{\UAlogmelPC}{40,9}
+\newcommand{\UAwavPC}{62,0}
+\newcommand{\UAwhisperPC}{63,4}
+\newcommand{\DmfccWhisper}{18,3}
+\newcommand{\CImfccWhisperD}{[15,9; 20,9]}
+\newcommand{\PmfccWhisper}{$<$0,001}
+\newcommand{\PMmfccWhisper}{$<$0,001}
+\newcommand{\DlogmelWhisper}{22,8}
+\newcommand{\CIlogmelWhisperD}{[19,6; 25,9]}
+\newcommand{\PlogmelWhisper}{$<$0,001}
+\newcommand{\PMlogmelWhisper}{$<$0,001}
+\newcommand{\DmfccLogmel}{$-$4,6}
+\newcommand{\CImfccLogmelD}{[$-$7,7; $-$1,2]}
+\newcommand{\PmfccLogmel}{0,006}
+\newcommand{\PMmfccLogmel}{$<$0,001}
+\newcommand{\DmfccWav}{16,6}
+\newcommand{\CImfccWavD}{[13,7; 19,4]}
+\newcommand{\PmfccWav}{$<$0,001}
+\newcommand{\PMmfccWav}{$<$0,001}
+\newcommand{\DegemapsMfcc}{0,5}
+\newcommand{\CIegemapsMfccD}{[$-$1,7; 2,3]}
+\newcommand{\PegemapsMfcc}{0,698}
+\newcommand{\PMegemapsMfcc}{0,494}
+\newcommand{\DwavWhisper}{1,7}
+\newcommand{\CIwavWhisperD}{[$-$0,2; 3,7]}
+\newcommand{\PwavWhisper}{0,072}
+\newcommand{\PMwavWhisper}{0,009}
+\newcommand{\DwavWhisperEnvZero}{2,9}
+\newcommand{\CIwavWhisperEnvZeroD}{[0,8; 5,3]}
+\newcommand{\PwavWhisperEnvZero}{0,006}
+\newcommand{\PMwavWhisperEnvZero}{$<$0,001}
+\newcommand{\DwavWhisperSnrZero}{0,3}
+\newcommand{\CIwavWhisperSnrZeroD}{[$-$3,7; 4,4]}
+\newcommand{\PwavWhisperSnrZero}{0,810}
+\newcommand{\PMwavWhisperSnrZero}{0,008}
+\newcommand{\DwavWhisperMpSixteen}{$-$2,9}
+\newcommand{\CIwavWhisperMpSixteenD}{[$-$5,1; $-$0,8]}
+\newcommand{\PwavWhisperMpSixteen}{0,002}
+\newcommand{\PMwavWhisperMpSixteen}{0,132}
+\newcommand{\DmfccPitch}{0,0}
+\newcommand{\CImfccPitchD}{[$-$0,8; 0,7]}
+\newcommand{\PmfccPitch}{0,952}
+\newcommand{\PMmfccPitch}{0,938}
+\newcommand{\DegemapsPitch}{0,0}
+\newcommand{\CIegemapsPitchD}{[$-$1,3; 1,2]}
+\newcommand{\PegemapsPitch}{0,990}
+\newcommand{\PMegemapsPitch}{0,719}
+\newcommand{\Dspecaug}{$-$0,4}
+\newcommand{\CIspecaugD}{[$-$2,3; 1,4]}
+\newcommand{\Pspecaug}{0,730}
+\newcommand{\PMspecaug}{0,978}
+\newcommand{\Dwide}{1,1}
+\newcommand{\CIwideD}{[$-$1,0; 3,3]}
+\newcommand{\Pwide}{0,262}
+\newcommand{\PMwide}{0,041}
+\newcommand{\InflSpkMin}{7,4}
+\newcommand{\InflSpkMax}{14,1}
+\newcommand{\InflDupMin}{0,9}
+\newcommand{\InflDupMax}{3,5}
+\newcommand{\PCMin}{0,0}
+\newcommand{\PCMax}{1,3}
+\newcommand{\WavBestLayer}{9}
+\newcommand{\WavBest}{59,8}
+\newcommand{\WavLast}{52,8}
+\newcommand{\WavDrop}{7,0}
+\newcommand{\WavFirst}{48,6}
+\newcommand{\WhisperBestLayer}{9}
+\newcommand{\WhisperBest}{62,0}
+\newcommand{\WhisperLast}{60,0}
+\newcommand{\WhisperFirst}{47,6}
+\newcommand{\WhisperSixToEnd}{60,0–62,0}
+\newcommand{\LayerSdMax}{0,9}
+\newcommand{\WavWeightTopLayer}{9}
+\newcommand{\WavWeightTop}{0,26}
+\newcommand{\WhisperWeightTopLayer}{5}
+\newcommand{\WhisperWeightTop}{0,30}
+\newcommand{\KeepmfccEnvZero}{52}
+\newcommand{\UAmfccEnvZero}{35,1}
+\newcommand{\KeepegemapsEnvZero}{45}
+\newcommand{\UAegemapsEnvZero}{33,5}
+\newcommand{\KeeplogmelEnvZero}{57}
+\newcommand{\UAlogmelEnvZero}{33,3}
+\newcommand{\KeepwavEnvZero}{80}
+\newcommand{\UAwavEnvZero}{53,5}
+\newcommand{\KeepwhisperEnvZero}{84}
+\newcommand{\UAwhisperEnvZero}{56,4}
+\newcommand{\KeepmfccSnrZero}{17}
+\newcommand{\UAmfccSnrZero}{28,2}
+\newcommand{\KeepegemapsSnrZero}{32}
+\newcommand{\UAegemapsSnrZero}{30,9}
+\newcommand{\KeeplogmelSnrZero}{50}
+\newcommand{\UAlogmelSnrZero}{32,4}
+\newcommand{\KeepwavSnrZero}{69}
+\newcommand{\UAwavSnrZero}{49,7}
+\newcommand{\KeepwhisperSnrZero}{67}
+\newcommand{\UAwhisperSnrZero}{50,0}
+\newcommand{\KeepmfccMpSixteen}{30}
+\newcommand{\UAmfccMpSixteen}{30,7}
+\newcommand{\KeepegemapsMpSixteen}{83}
+\newcommand{\UAegemapsMpSixteen}{40,4}
+\newcommand{\KeeplogmelMpSixteen}{73}
+\newcommand{\UAlogmelMpSixteen}{35,6}
+\newcommand{\KeepwavMpSixteen}{95}
+\newcommand{\UAwavMpSixteen}{59,1}
+\newcommand{\KeepwhisperMpSixteen}{83}
+\newcommand{\UAwhisperMpSixteen}{56,2}
+\newcommand{\KeepmfccSrFour}{45}
+\newcommand{\UAmfccSrFour}{33,6}
+\newcommand{\KeepegemapsSrFour}{42}
+\newcommand{\UAegemapsSrFour}{32,8}
+\newcommand{\KeeplogmelSrFour}{38}
+\newcommand{\UAlogmelSrFour}{30,5}
+\newcommand{\KeepwavSrFour}{82}
+\newcommand{\UAwavSrFour}{54,3}
+\newcommand{\KeepwhisperSrFour}{73}
+\newcommand{\UAwhisperSrFour}{52,4}
+\newcommand{\KeepmfccSrEight}{64}
+\newcommand{\UAmfccSrEight}{37,3}
+\newcommand{\KeepegemapsSrEight}{72}
+\newcommand{\UAegemapsSrEight}{38,5}
+\newcommand{\KeeplogmelSrEight}{81}
+\newcommand{\UAlogmelSrEight}{36,8}
+\newcommand{\KeepwavSrEight}{92}
+\newcommand{\UAwavSrEight}{57,8}
+\newcommand{\KeepwhisperSrEight}{89}
+\newcommand{\UAwhisperSrEight}{58,2}
+\newcommand{\KeepmfccEnvTen}{67}
+\newcommand{\UAmfccEnvTen}{37,8}
+\newcommand{\KeepegemapsEnvTen}{70}
+\newcommand{\UAegemapsEnvTen}{38,1}
+\newcommand{\KeeplogmelEnvTen}{81}
+\newcommand{\UAlogmelEnvTen}{36,8}
+\newcommand{\KeepwavEnvTen}{94}
+\newcommand{\UAwavEnvTen}{58,5}
+\newcommand{\KeepwhisperEnvTen}{96}
+\newcommand{\UAwhisperEnvTen}{60,9}
+\newcommand{\KeepmfccSnrTen}{49}
+\newcommand{\UAmfccSnrTen}{34,4}
+\newcommand{\KeepegemapsSnrTen}{53}
+\newcommand{\UAegemapsSnrTen}{35,0}
+\newcommand{\KeeplogmelSnrTen}{48}
+\newcommand{\UAlogmelSnrTen}{32,0}
+\newcommand{\KeepwavSnrTen}{82}
+\newcommand{\UAwavSnrTen}{54,4}
+\newcommand{\KeepwhisperSnrTen}{83}
+\newcommand{\UAwhisperSnrTen}{55,9}
+\newcommand{\KeepmfccMpThirtyTwo}{80}
+\newcommand{\UAmfccMpThirtyTwo}{40,4}
+\newcommand{\KeepegemapsMpThirtyTwo}{97}
+\newcommand{\UAegemapsMpThirtyTwo}{43,1}
+\newcommand{\KeeplogmelMpThirtyTwo}{88}
+\newcommand{\UAlogmelMpThirtyTwo}{37,8}
+\newcommand{\KeepwavMpThirtyTwo}{99}
+\newcommand{\UAwavMpThirtyTwo}{60,5}
+\newcommand{\KeepwhisperMpThirtyTwo}{97}
+\newcommand{\UAwhisperMpThirtyTwo}{61,3}
+\newcommand{\RecAngry}{71,1}
+\newcommand{\RecHappy}{51,8}
+\newcommand{\RecNeutral}{54,1}
+\newcommand{\RecSad}{72,8}
+\newcommand{\HappyAsNeutral}{24,7}
+\newcommand{\NeutralAsHappy}{21,2}
+\newcommand{\NeutralAsSad}{16,1}
+\newcommand{\UAmid}{57,8}
+\newcommand{\UAnorth}{61,7}
+\newcommand{\UAsouth}{62,4}
+\newcommand{\SpkMid}{22}
+\newcommand{\SpkNorth}{57}
+\newcommand{\SpkSouth}{73}
+\newcommand{\UAfemale}{62,6}
+\newcommand{\UAmale}{61,0}
+\newcommand{\NTrainPB}{4167}
+\newcommand{\NTrainPBOther}{1950}
+\newcommand{\NValPB}{496}
+\newcommand{\NTestFoldPB}{611}
+\newcommand{\NTrainPC}{1950}
+\newcommand{\TiLeTrainPC}{47}
+\newcommand{\CGridSVM}{0,1, 1,0, 10,0}
+\newcommand{\CGridLR}{0,01, 0,1, 1}
+\newcommand{\PPTwoEpochs}{40}
+\newcommand{\PPTwoPatience}{10}
+\newcommand{\PPTwoBatch}{32}
+\newcommand{\PPThreeEpochs}{50}
+\newcommand{\PPThreePatience}{8}
+\newcommand{\ThanhVien}{Nguyễn Anh Nguyên & 24521185 \\ Thành viên 2 & MSSV \\ Thành viên 3 & MSSV}
+\newcommand{\BangDuLieu}{\begin{tabular}{lrrrr}\toprule
+Cảm xúc & Tổng & Người nói 0 & Người khác & Trung vị (s) \\ \midrule
+angry (giận) & 1466 & 855 & 611 & 1,7 \\
+happy (vui) & 1228 & 418 & 810 & 2,0 \\
+neutral (trung tính) & 1507 & 513 & 994 & 2,1 \\
+sad (buồn) & 1079 & 431 & 648 & 1,8 \\
+\textbf{Tổng} & 5280 & 2217 & 3063 & 1,9 \\ \bottomrule\end{tabular}}
+\newcommand{\BangNhom}{\begin{tabular}{lrr}\toprule
+Nhóm & Số người nói & Số đoạn \\ \midrule
+nữ & 73 & 3675 \\
+nam & 76 & 1605 \\
+miền Bắc & 57 & 1336 \\
+miền Trung & 22 & 326 \\
+miền Nam & 74 & 3618 \\ \bottomrule\end{tabular}}
+\newcommand{\BangSach}{\begin{tabular}{llcccc}\toprule
+PP & Cấu hình (số chiều) & UA $\pm$ std & CI 95\% của UA & WA & F1 \\ \midrule
+PP3 & PhoWhisper-small, trọng số lớp & 62,4 $\pm$ 0,6 & [59,7; 65,1] & 60,8 & 61,6 \\
+PP3 & wav2vec2-base-vi, trọng số lớp & 60,7 $\pm$ 1,2 & [58,1; 63,3] & 59,4 & 60,2 \\
+PP1 & MFCC + $\Delta$ + $\Delta\Delta$ (240) & 44,2 $\pm$ 0,3 & [41,4; 46,5] & 43,7 & 42,9 \\
+PP1 & MFCC + cao độ (248) & 44,1 $\pm$ 0,1 & [41,2; 46,7] & 43,7 & 42,9 \\
+PP1 & eGeMAPS (88) & 43,7 $\pm$ 0,8 & [40,6; 46,9] & 44,1 & 43,1 \\
+PP1 & eGeMAPS + cao độ (96) & 43,7 $\pm$ 0,5 & [40,0; 47,4] & 44,0 & 43,0 \\
+PP2 & Log-mel + CNN rộng & 40,7 $\pm$ 1,2 & [36,3; 45,0] & 41,6 & 39,6 \\
+PP2 & Log-mel + CNN & 39,6 $\pm$ 1,3 & [35,4; 43,4] & 40,6 & 39,3 \\
+PP2 & Log-mel + CNN + SpecAugment & 39,1 $\pm$ 0,9 & [34,6; 43,4] & 40,6 & 38,1 \\
+PP1 & Chỉ cao độ (8) & 33,4 $\pm$ 0,2 & [30,2; 36,7] & 35,9 & 29,2 \\ \bottomrule\end{tabular}}
+\newcommand{\BangCap}{\begin{tabular}{lcccc}\toprule
+So sánh (B so với A) & $\Delta$UA & CI 95\% & $p$ bootstrap & $p$ McNemar \\ \midrule
+PhoWhisper so với MFCC & +18,3 & [15,9; 20,9] & $<$0,001 & $<$0,001 \\
+wav2vec2 so với MFCC & +16,6 & [13,7; 19,4] & $<$0,001 & $<$0,001 \\
+PhoWhisper so với log-mel CNN & +22,8 & [19,6; 25,9] & $<$0,001 & $<$0,001 \\
+log-mel CNN so với MFCC & $-$4,6 & [$-$7,7; $-$1,2] & 0,006 & $<$0,001 \\
+MFCC so với eGeMAPS & +0,5 & [$-$1,7; 2,3] & 0,698 & 0,494 \\
+PhoWhisper so với wav2vec2 & +1,7 & [$-$0,2; 3,7] & 0,072 & 0,009 \\ \bottomrule\end{tabular}}
+\newcommand{\BangAblation}{\begin{tabular}{lcccc}\toprule
+Thay đổi (so với bản gốc) & $\Delta$UA & CI 95\% & $p$ bootstrap & $p$ McNemar \\ \midrule
+MFCC + cao độ & +0,0 & [$-$0,8; 0,7] & 0,952 & 0,938 \\
+eGeMAPS + cao độ & +0,0 & [$-$1,3; 1,2] & 0,990 & 0,719 \\
+CNN + SpecAugment & $-$0,4 & [$-$2,3; 1,4] & 0,730 & 0,978 \\
+CNN rộng ($\approx$ 4 lần tham số) & +1,1 & [$-$1,0; 3,3] & 0,262 & 0,041 \\ \bottomrule\end{tabular}}
+\newcommand{\BangGiaoThuc}{\begin{tabular}{lccccccc}\toprule
+Cấu hình & PB & PC & PA & PN & PA $-$ PB & PN $-$ PA & PC $-$ PB \\ \midrule
+MFCC & 44,2 & 45,2 & 56,3 & 59,7 & +12,1 & +3,5 & +1,1 \\
+eGeMAPS & 43,7 & 43,7 & 56,4 & 59,6 & +12,7 & +3,2 & +0,0 \\
+Log-mel CNN & 39,6 & 40,9 & 53,7 & 54,7 & +14,1 & +0,9 & +1,3 \\
+wav2vec2 & 60,7 & 62,0 & 68,1 & 70,5 & +7,4 & +2,4 & +1,3 \\
+PhoWhisper & 62,4 & 63,4 & 71,5 & 73,8 & +9,1 & +2,3 & +1,0 \\ \bottomrule\end{tabular}}
+\newcommand{\BangLop}{\begin{tabular}{rcccc}\toprule
+Lớp & UA wav2vec2 & trọng số & UA PhoWhisper & trọng số \\ \midrule
+0 & 48,6 $\pm$ 0,1 & 0,00 & 47,6 $\pm$ 0,2 & 0,06 \\
+1 & 53,6 $\pm$ 0,6 & 0,00 & 52,4 $\pm$ 0,9 & 0,02 \\
+2 & 55,6 $\pm$ 0,0 & 0,03 & 55,1 $\pm$ 0,2 & 0,02 \\
+3 & 56,4 $\pm$ 0,3 & 0,14 & 56,3 $\pm$ 0,2 & 0,04 \\
+4 & 57,9 $\pm$ 0,3 & 0,05 & 57,7 $\pm$ 0,8 & 0,05 \\
+5 & 58,9 $\pm$ 0,3 & 0,05 & 59,7 $\pm$ 0,6 & 0,30 \\
+6 & 59,1 $\pm$ 0,2 & 0,13 & 61,5 $\pm$ 0,3 & 0,03 \\
+7 & 58,4 $\pm$ 0,7 & 0,05 & 61,8 $\pm$ 0,1 & 0,23 \\
+8 & 58,4 $\pm$ 0,7 & 0,19 & 61,5 $\pm$ 0,5 & 0,03 \\
+9 & 59,8 $\pm$ 0,1 & 0,26 & 62,0 $\pm$ 0,2 & 0,01 \\
+10 & 59,6 $\pm$ 0,6 & 0,07 & 61,1 $\pm$ 0,1 & 0,01 \\
+11 & 54,4 $\pm$ 0,6 & 0,00 & 60,9 $\pm$ 0,2 & 0,02 \\
+12 & 52,8 $\pm$ 0,4 & 0,00 & 60,0 $\pm$ 0,8 & 0,18 \\ \bottomrule\end{tabular}}
+\newcommand{\BangDoBen}{\begin{tabular}{lccccc}\toprule
+Điều kiện & MFCC & eGeMAPS & Log-mel CNN & wav2vec2 & PhoWhisper \\ \midrule
+sạch & 44,2 & 43,7 & 39,6 & 60,7 & 62,4 \\
+trắng 20 dB & 38,6 & 40,1 & 34,5 & 56,5 & 59,3 \\
+trắng 10 dB & 34,4 & 35,0 & 32,0 & 54,4 & 55,9 \\
+trắng 5 dB & 30,8 & 32,2 & 31,7 & 52,9 & 53,0 \\
+trắng 0 dB & 28,2 & 30,9 & 32,4 & 49,7 & 50,0 \\
+DEMAND 20 dB & 41,3 & 41,0 & 38,8 & 60,0 & 61,9 \\
+DEMAND 10 dB & 37,8 & 38,1 & 36,8 & 58,5 & 60,9 \\
+DEMAND 5 dB & 36,1 & 35,9 & 34,8 & 56,1 & 58,6 \\
+DEMAND 0 dB & 35,1 & 33,5 & 33,3 & 53,5 & 56,4 \\
+MP3 64 kbps & 41,7 & 43,6 & 38,9 & 60,4 & 61,6 \\
+MP3 32 kbps & 40,4 & 43,1 & 37,8 & 60,5 & 61,3 \\
+MP3 16 kbps & 30,7 & 40,4 & 35,6 & 59,1 & 56,2 \\
+8 kHz & 37,3 & 38,5 & 36,8 & 57,8 & 58,2 \\
+4 kHz & 33,6 & 32,8 & 30,5 & 54,3 & 52,4 \\ \bottomrule\end{tabular}}
+\newcommand{\BangGiuLai}{\begin{tabular}{lccccc}\toprule
+Điều kiện & MFCC & eGeMAPS & Log-mel CNN & wav2vec2 & PhoWhisper \\ \midrule
+trắng 20 dB & 71 & 81 & 65 & 88 & 92 \\
+trắng 10 dB & 49 & 53 & 48 & 82 & 83 \\
+trắng 5 dB & 30 & 39 & 46 & 78 & 75 \\
+trắng 0 dB & 17 & 32 & 50 & 69 & 67 \\
+DEMAND 20 dB & 85 & 86 & 95 & 98 & 98 \\
+DEMAND 10 dB & 67 & 70 & 81 & 94 & 96 \\
+DEMAND 5 dB & 58 & 58 & 67 & 87 & 90 \\
+DEMAND 0 dB & 52 & 45 & 57 & 80 & 84 \\
+MP3 64 kbps & 87 & 99 & 95 & 99 & 98 \\
+MP3 32 kbps & 80 & 97 & 88 & 99 & 97 \\
+MP3 16 kbps & 30 & 83 & 73 & 95 & 83 \\
+8 kHz & 64 & 72 & 81 & 92 & 89 \\
+4 kHz & 45 & 42 & 38 & 82 & 73 \\ \bottomrule\end{tabular}}
+\newcommand{\BangCapDoBen}{\begin{tabular}{lccc}\toprule
+Điều kiện & $\Delta$UA (PhoWhisper $-$ wav2vec2) & CI 95\% & $p$ bootstrap \\ \midrule
+sạch & +1,7 & [$-$0,2; 3,7] & 0,072 \\
+trắng 20 dB & +2,8 & [0,6; 5,1] & 0,008 \\
+trắng 10 dB & +1,6 & [$-$0,7; 4,1] & 0,164 \\
+trắng 5 dB & +0,1 & [$-$3,2; 3,4] & 0,904 \\
+trắng 0 dB & +0,3 & [$-$3,7; 4,4] & 0,810 \\
+DEMAND 20 dB & +1,8 & [$-$0,2; 4,0] & 0,090 \\
+DEMAND 10 dB & +2,4 & [0,6; 4,7] & 0,010 \\
+DEMAND 5 dB & +2,5 & [0,8; 4,6] & 0,004 \\
+DEMAND 0 dB & +2,9 & [0,8; 5,3] & 0,006 \\
+MP3 64 kbps & +1,2 & [$-$0,6; 3,1] & 0,166 \\
+MP3 32 kbps & +0,7 & [$-$1,0; 2,7] & 0,354 \\
+MP3 16 kbps & $-$2,9 & [$-$5,1; $-$0,8] & 0,002 \\
+8 kHz & +0,4 & [$-$1,4; 2,1] & 0,682 \\
+4 kHz & $-$1,9 & [$-$4,4; 1,0] & 0,220 \\ \bottomrule\end{tabular}}
+\newcommand{\BangRecall}{\begin{tabular}{lccccc}\toprule
+Cấu hình & angry & happy & neutral & sad & UA \\ \midrule
+MFCC & 60,7 & 27,6 & 49,2 & 39,2 & 44,2 \\
+eGeMAPS & 54,3 & 30,2 & 54,8 & 35,3 & 43,7 \\
+Log-mel CNN & 41,4 & 23,8 & 55,9 & 37,3 & 39,6 \\
+wav2vec2 & 69,7 & 51,7 & 54,3 & 67,2 & 60,7 \\
+PhoWhisper & 71,1 & 51,8 & 54,1 & 72,8 & 62,4 \\ \bottomrule\end{tabular}}
+\newcommand{\BangNhomUA}{\begin{tabular}{lccc}\toprule
+Nhóm & Số người nói & Số đoạn kiểm tra & UA \\ \midrule
+miền Bắc & 57 & 1332 & 61,7 \\
+miền Trung & 22 & 326 & 57,8 \\
+miền Nam & 73 & 1399 & 62,4 \\
+nữ & 72 & 1458 & 62,6 \\
+nam & 76 & 1599 & 61,0 \\ \bottomrule\end{tabular}}

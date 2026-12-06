@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>CS232 – Nhận diện cảm xúc giọng nói</title>
+<style>
+  :root { color-scheme: dark; --bg:#0e0f12; --card:#17191e; --line:#2a2d34; --fg:#f2f2f2; --dim:#a3a7ae; --acc:#f5c542; --ok:#5fd08a; --bad:#ff7a6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 1.6rem 1.2rem 4rem; }
+  h1 { margin: 0; font-size: 1.7rem; }
+  .sub { color: var(--dim); margin: .25rem 0 1.4rem; font-size: .95rem; }
+  h2 { font-size: 1.05rem; margin: 1.4rem 0 .6rem; color: var(--dim); font-weight: 600; letter-spacing: .02em; }
+  .samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .5rem; }
+  button { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: .55rem .8rem; cursor: pointer; text-align: left; }
+  button:hover { border-color: #555; }
+  button.on { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
+  .samples b { display: block; }
+  .samples small { color: var(--dim); }
+  .samples small.hard { color: var(--bad); }
+  .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  #rec.live { border-color: var(--bad); color: var(--bad); }
+  .conds button { padding: .4rem .75rem; }
+  #player { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; min-height: 54px; }
+  #player audio { width: 420px; }
+  #status { color: var(--dim); }
+  #status.err { color: var(--bad); }
+  .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+  .card.best { border-color: var(--acc); }
+  .card h3 { margin: 0; font-size: 1.05rem; }
+  .ua { color: var(--dim); font-size: .85rem; margin: .15rem 0 .8rem; }
+  .pred { font-size: 1.5rem; font-weight: 700; margin-bottom: .6rem; }
+  .pred .mark { font-size: 1rem; margin-left: .4rem; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  .bar { display: grid; grid-template-columns: 92px 1fr 52px; gap: .5rem; align-items: center; margin: .3rem 0; font-size: .92rem; }
+  .track { height: 12px; background: #262930; border-radius: 6px; overflow: hidden; }
+  .fill { height: 100%; background: #7d828c; border-radius: 6px; transition: width .35s; }
+  .bar.top .fill { background: var(--acc); }
+  .bar.top span:first-child { font-weight: 700; }
+  .bar span:last-child { text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .truth { margin-top: .8rem; font-size: .9rem; color: var(--dim); }
+  @media (max-width: 900px) { .results { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nhận diện cảm xúc giọng nói tiếng Việt</h1>
+  <div class="sub" id="sub">Đang tải…</div>
+
+  <h2>1. Chọn âm thanh</h2>
+  <div class="samples" id="samples"></div>
+  <div class="row" style="margin-top:.6rem">
+    <button id="upload">Tải file âm thanh…</button>
+    <button id="rec">● Thu âm bằng micro</button>
+    <input type="file" id="file" accept="audio/*" hidden>
+  </div>
+
+  <h2>2. Điều kiện âm thanh (mô hình chỉ học trên âm thanh sạch)</h2>
+  <div class="row conds" id="conds"></div>
+
+  <div id="player"><span id="status"></span></div>
+
+  <h2>3. Kết quả của 3 phương pháp</h2>
+  <div class="results" id="results"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const VI = { angry: "Giận dữ", happy: "Vui", neutral: "Trung tính", sad: "Buồn" };
+const GENDER = { female: "nữ", male: "nam" }, ACCENT = { north: "Bắc", mid: "Trung", south: "Nam" };
+let cfg, input = null, truth = null, cond = "clean", busy = false;
+
+fetch("/config").then(r => r.json()).then(c => {
+  cfg = c;
+  $("sub").textContent = `Dữ liệu ViSEC, 4 cảm xúc. Mô hình học trên ${c.info.n_train} đoạn (${c.info.fold}); ` +
+    `các đoạn mẫu thuộc tập test của fold đó, tức người nói chưa từng xuất hiện khi học.`;
+  $("samples").innerHTML = c.samples.map((s, i) =>
+    `<button data-i="${i}"><b>${VI[s.label]}${s.hard ? ` <small class="hard">· ca khó</small>` : ""}</b><small>người ${s.speaker} · ${GENDER[s.gender] || s.gender} · ` +
+    `giọng ${ACCENT[s.accent] || s.accent} · ${s.duration}s</small></button>`).join("");
+  $("samples").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const s = c.samples[b.dataset.i];
+    select(b, { sample: s.file }, s.label);
+  };
+  $("conds").innerHTML = Object.entries(c.conditions).map(([k, v]) =>
+    `<button data-c="${k}" class="${k === cond ? "on" : ""}">${v}</button>`).join("");
+  $("conds").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    cond = b.dataset.c;
+    [...$("conds").children].forEach(x => x.classList.toggle("on", x === b));
+    if (input) run();
+  };
+  renderEmpty();
+  // mở sẵn một mẫu qua địa chỉ, vd. /?sample=sad_00465.wav&cond=snr0 (tiện khi trình bày)
+  const q = new URLSearchParams(location.search), i = c.samples.findIndex(s => s.file === q.get("sample"));
+  if (c.conditions[q.get("cond")]) $("conds").querySelector(`[data-c="${q.get("cond")}"]`).click();
+  if (i >= 0) $("samples").children[i].click();
+});
+
+function select(btn, inp, label) {
+  [...$("samples").children].forEach(x => x.classList.toggle("on", x === btn));
+  input = inp; truth = label; run();
+}
+
+function readFile(blob) {
+  return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(blob); });
+}
+
+$("upload").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0]; if (!f) return;
+  select(null, { audio: await readFile(f) }, null);
+  $("file").value = "";
+};
+
+let recorder = null, timer = null;
+$("rec").onclick = async () => {
+  if (recorder) { recorder.stop(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { return status("Không mở được micro: " + e.message, true); }
+  const chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder.onstop = async () => {
+    clearInterval(timer); stream.getTracks().forEach(t => t.stop());
+    recorder = null; $("rec").classList.remove("live"); $("rec").textContent = "● Thu âm bằng micro";
+    select(null, { audio: await readFile(new Blob(chunks, { type: chunks[0]?.type || "audio/webm" })) }, null);
+  };
+  recorder.start();
+  const t0 = Date.now();
+  $("rec").classList.add("live");
+  timer = setInterval(() => {
+    const s = (Date.now() - t0) / 1000;
+    $("rec").textContent = `■ Dừng thu (${s.toFixed(0)}s)`;
+    if (s >= 15) recorder.stop();
+  }, 200);
+  $("rec").textContent = "■ Dừng thu (0s)";
+};
+
+function status(text, err = false) {
+  $("player").innerHTML = `<span id="status" class="${err ? "err" : ""}">${text}</span>`;
+}
+
+async function run() {
+  if (busy) return;
+  busy = true; status("Đang phân tích…");
+  try {
+    const r = await fetch("/predict", { method: "POST", body: JSON.stringify({ ...input, condition: cond }) });
+    const d = await r.json();
+    if (d.error) throw new Error(d.error);
+    $("player").innerHTML = `<audio controls autoplay src="${d.audio}"></audio>` +
+      `<span id="status">${d.duration}s · ${cfg.conditions[cond]}</span>`;
+    render(d.probs);
+  } catch (e) { status("Lỗi: " + e.message, true); }
+  busy = false;
+}
+
+function uaText(code) {
+  const u = cfg.ua[code] || {};
+  if (u[cond] == null) return "";
+  return `UA trên tập test (PB), điều kiện này: ${u[cond]}%`;
+}
+
+function renderEmpty() {
+  $("results").innerHTML = cfg.methods.map(m =>
+    `<div class="card"><h3>${m.name}</h3><div class="ua">${uaText(m.code)}</div>` +
+    `<div class="pred" style="color:var(--dim)">–</div></div>`).join("");
+}
+
+function render(probs) {
+  $("results").innerHTML = cfg.methods.map(m => {
+    const p = probs[m.code], top = p.indexOf(Math.max(...p)), lab = cfg.labels[top];
+    const mark = truth ? (lab === truth ? `<span class="mark ok">✓ đúng</span>` : `<span class="mark bad">✗ sai</span>`) : "";
+    const bars = cfg.labels.map((l, i) =>
+      `<div class="bar ${i === top ? "top" : ""}"><span>${VI[l]}</span>` +
+      `<div class="track"><div class="fill" style="width:${(p[i] * 100).toFixed(1)}%"></div></div>` +
+      `<span>${(p[i] * 100).toFixed(0)}%</span></div>`).join("");
+    return `<div class="card"><h3>${m.name}</h3><div class="ua">${uaText(m.code)}</div>` +
+      `<div class="pred">${VI[lab]}${mark}</div>${bars}` +
+      (truth ? `<div class="truth">Nhãn thật: ${VI[truth]}</div>` : "") + `</div>`;
+  }).join("");
+}
+</script>
+</body>
+</html>

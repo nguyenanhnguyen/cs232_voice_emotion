@@ -1,0 +1,30 @@
+  [pp3_w2v2/clean] trích 4658 đoạn (n_jobs=1)
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 30389.33it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: nguyenvulebinh/wav2vec2-base-vi
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    400/4658  40s    800/4658  73s    1200/4658  107s    1600/4658  140s    2000/4658  174s    2400/4658  207s    2800/4658  237s    3200/4658  268s    3600/4658  295s    4000/4658  325s    4400/4658  355s    4658/4658  373s
+    chọn tham số 0.1 (UA val 51.6)
+  [pp3_w2v2/clean] trích 616 đoạn (n_jobs=1)
+    400/616  33s    616/616  50s
+  pp3/w2v2_L0 PB seed 0 fold 0: train 4171 val 487 test 616 | UA clean 44.2 | 499s
+    chọn tham số 0.01 (UA val 48.5)
+  pp3/w2v2_L0 PB seed 0 fold 1: train 4161 val 502 test 611 | UA clean 46.8 | 24s
+    chọn tham số 0.01 (UA val 40.7)
+  pp3/w2v2_L0 PB seed 0 fold 2: train 4166 val 498 test 610 | UA clean 56.1 | 9s
+    chọn tham số 0.01 (UA val 45.9)
+  pp3/w2v2_L0 PB seed 0 fold 3: train 4177 val 487 test 610 | UA clean 49.9 | 5s
+    chọn tham số 0.01 (UA val 46.6)
+  pp3/w2v2_L0 PB seed 0 fold 4: train 4174 val 490 test 610 | UA clean 46.7 | 8s
+=> pp3/w2v2_L0 PB s0 clean   UA 48.7 [45.3, 52.3]  WA 48.0  F1 48.2
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md

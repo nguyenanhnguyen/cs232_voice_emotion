@@ -1,0 +1,40 @@
+$ python run.py pp2 --config logmel --protocol PN
+  [pp2_logmel/clean] trích 5 đoạn (n_jobs=10)
+    5/5  7s
+    epoch tốt nhất 34/40, UA val 56.6
+  [pp2_logmel/clean] trích 1 đoạn (n_jobs=10)
+    1/1  11s
+  pp2/logmel PN seed 0 fold 0: train 3379 val 845 test 1056 | UA clean 55.3 | 496s
+    epoch tốt nhất 37/40, UA val 56.4
+  pp2/logmel PN seed 0 fold 1: train 3379 val 845 test 1056 | UA clean 56.9 | 466s
+    epoch tốt nhất 38/40, UA val 56.2
+  pp2/logmel PN seed 0 fold 2: train 3379 val 845 test 1056 | UA clean 55.7 | 343s
+    epoch tốt nhất 37/40, UA val 56.5
+  pp2/logmel PN seed 0 fold 3: train 3379 val 845 test 1056 | UA clean 53.8 | 330s
+    epoch tốt nhất 27/37, UA val 54.1
+  pp2/logmel PN seed 0 fold 4: train 3379 val 845 test 1056 | UA clean 55.4 | 274s
+=> pp2/logmel PN s0 clean   UA 55.4 [48.8, 57.6]  WA 55.5  F1 54.8
+    epoch tốt nhất 39/40, UA val 55.7
+  pp2/logmel PN seed 1 fold 0: train 3379 val 845 test 1056 | UA clean 54.5 | 202s
+    epoch tốt nhất 34/40, UA val 56.6
+  pp2/logmel PN seed 1 fold 1: train 3379 val 845 test 1056 | UA clean 52.9 | 209s
+    epoch tốt nhất 39/40, UA val 55.3
+  pp2/logmel PN seed 1 fold 2: train 3379 val 845 test 1056 | UA clean 53.8 | 206s
+    epoch tốt nhất 33/40, UA val 58.0
+  pp2/logmel PN seed 1 fold 3: train 3379 val 845 test 1056 | UA clean 54.4 | 171s
+    epoch tốt nhất 31/40, UA val 54.2
+  pp2/logmel PN seed 1 fold 4: train 3379 val 845 test 1056 | UA clean 57.1 | 167s
+=> pp2/logmel PN s1 clean   UA 54.5 [47.8, 56.8]  WA 54.6  F1 53.8
+    epoch tốt nhất 39/40, UA val 61.1
+  pp2/logmel PN seed 2 fold 0: train 3379 val 845 test 1056 | UA clean 54.4 | 166s
+    epoch tốt nhất 38/40, UA val 57.7
+  pp2/logmel PN seed 2 fold 1: train 3379 val 845 test 1056 | UA clean 52.6 | 168s
+    epoch tốt nhất 14/24, UA val 55.3
+  pp2/logmel PN seed 2 fold 2: train 3379 val 845 test 1056 | UA clean 50.1 | 102s
+    epoch tốt nhất 34/40, UA val 55.2
+  pp2/logmel PN seed 2 fold 3: train 3379 val 845 test 1056 | UA clean 56.5 | 166s
+    epoch tốt nhất 35/40, UA val 55.5
+  pp2/logmel PN seed 2 fold 4: train 3379 val 845 test 1056 | UA clean 56.6 | 169s
+=> pp2/logmel PN s2 clean   UA 54.0 [47.2, 56.4]  WA 54.5  F1 53.6
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
+Log: D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\logs\20261130-152914_pp2_logmel_PN_clean.log

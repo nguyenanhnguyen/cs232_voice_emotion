@@ -1,0 +1,67 @@
+    chọn tham số 1 (UA val 53.5)
+  pp1/egemaps PA seed 0 fold 0: train 3375 val 844 test 1055 | UA clean 55.7 | 14s
+    chọn tham số 10 (UA val 55.4)
+  pp1/egemaps PA seed 0 fold 1: train 3375 val 844 test 1055 | UA clean 56.9 | 14s
+    chọn tham số 1 (UA val 54.4)
+  pp1/egemaps PA seed 0 fold 2: train 3376 val 844 test 1054 | UA clean 54.5 | 13s
+    chọn tham số 1 (UA val 55.4)
+  pp1/egemaps PA seed 0 fold 3: train 3375 val 844 test 1055 | UA clean 57.5 | 14s
+    chọn tham số 1 (UA val 57.2)
+  pp1/egemaps PA seed 0 fold 4: train 3375 val 844 test 1055 | UA clean 56.6 | 14s
+=> pp1/egemaps PA s0 clean   UA 56.2 [50.7, 57.9]  WA 56.7  F1 56.0
+    chọn tham số 1 (UA val 58.6)
+  pp1/egemaps PA seed 1 fold 0: train 3376 val 843 test 1055 | UA clean 54.8 | 14s
+    chọn tham số 10 (UA val 53.9)
+  pp1/egemaps PA seed 1 fold 1: train 3375 val 844 test 1055 | UA clean 55.0 | 15s
+    chọn tham số 1 (UA val 59.7)
+  pp1/egemaps PA seed 1 fold 2: train 3375 val 844 test 1055 | UA clean 56.2 | 14s
+    chọn tham số 10 (UA val 54.6)
+  pp1/egemaps PA seed 1 fold 3: train 3375 val 844 test 1055 | UA clean 57.7 | 15s
+    chọn tham số 1 (UA val 54.0)
+  pp1/egemaps PA seed 1 fold 4: train 3376 val 844 test 1054 | UA clean 59.3 | 13s
+=> pp1/egemaps PA s1 clean   UA 56.6 [50.5, 58.4]  WA 57.2  F1 56.4
+    chọn tham số 1 (UA val 56.0)
+  pp1/egemaps PA seed 2 fold 0: train 3375 val 844 test 1055 | UA clean 57.4 | 14s
+    chọn tham số 10 (UA val 56.1)
+  pp1/egemaps PA seed 2 fold 1: train 3375 val 844 test 1055 | UA clean 53.4 | 14s
+    chọn tham số 1 (UA val 55.0)
+  pp1/egemaps PA seed 2 fold 2: train 3375 val 844 test 1055 | UA clean 58.5 | 14s
+    chọn tham số 10 (UA val 56.5)
+  pp1/egemaps PA seed 2 fold 3: train 3376 val 844 test 1054 | UA clean 55.2 | 15s
+    chọn tham số 1 (UA val 55.9)
+  pp1/egemaps PA seed 2 fold 4: train 3375 val 844 test 1055 | UA clean 57.3 | 18s
+=> pp1/egemaps PA s2 clean   UA 56.4 [49.6, 58.6]  WA 56.9  F1 56.1
+    chọn tham số 1 (UA val 50.5)
+  pp1/egemaps PC seed 0 fold 0: train 1954 val 487 test 616 | UA clean 39.4 | 6s
+    chọn tham số 0.1 (UA val 40.7)
+  pp1/egemaps PC seed 0 fold 1: train 1944 val 502 test 611 | UA clean 39.3 | 11813s
+    chọn tham số 0.1 (UA val 38.5)
+  pp1/egemaps PC seed 0 fold 2: train 1949 val 498 test 610 | UA clean 47.1 | 7s
+    chọn tham số 1 (UA val 40.8)
+  pp1/egemaps PC seed 0 fold 3: train 1960 val 487 test 610 | UA clean 47.8 | 6s
+    chọn tham số 1 (UA val 44.0)
+  pp1/egemaps PC seed 0 fold 4: train 1957 val 490 test 610 | UA clean 44.8 | 6s
+=> pp1/egemaps PC s0 clean   UA 43.6 [40.6, 46.7]  WA 43.6  F1 42.5
+    chọn tham số 1 (UA val 50.6)
+  pp1/egemaps PC seed 1 fold 0: train 1959 val 487 test 611 | UA clean 35.9 | 4s
+    chọn tham số 1 (UA val 44.5)
+  pp1/egemaps PC seed 1 fold 1: train 1945 val 502 test 610 | UA clean 43.5 | 5s
+    chọn tham số 0.1 (UA val 37.8)
+  pp1/egemaps PC seed 1 fold 2: train 1947 val 500 test 610 | UA clean 45.7 | 4s
+    chọn tham số 1 (UA val 42.4)
+  pp1/egemaps PC seed 1 fold 3: train 1951 val 489 test 617 | UA clean 48.1 | 4s
+    chọn tham số 1 (UA val 45.0)
+  pp1/egemaps PC seed 1 fold 4: train 1946 val 502 test 609 | UA clean 44.9 | 5s
+=> pp1/egemaps PC s1 clean   UA 43.6 [40.1, 46.6]  WA 43.5  F1 42.3
+    chọn tham số 1 (UA val 50.0)
+  pp1/egemaps PC seed 2 fold 0: train 1953 val 493 test 611 | UA clean 38.5 | 4s
+    chọn tham số 0.1 (UA val 42.2)
+  pp1/egemaps PC seed 2 fold 1: train 1932 val 509 test 616 | UA clean 41.9 | 4s
+    chọn tham số 10 (UA val 41.0)
+  pp1/egemaps PC seed 2 fold 2: train 1937 val 509 test 611 | UA clean 45.5 | 4s
+    chọn tham số 1 (UA val 41.5)
+  pp1/egemaps PC seed 2 fold 3: train 1957 val 490 test 610 | UA clean 48.7 | 4s
+    chọn tham số 1 (UA val 45.2)
+  pp1/egemaps PC seed 2 fold 4: train 1958 val 490 test 609 | UA clean 44.6 | 4s
+=> pp1/egemaps PC s2 clean   UA 43.8 [40.9, 46.6]  WA 43.8  F1 43.1
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md

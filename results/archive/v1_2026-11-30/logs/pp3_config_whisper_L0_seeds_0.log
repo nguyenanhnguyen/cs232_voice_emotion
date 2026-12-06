@@ -1,0 +1,24 @@
+  [pp3_whisper/clean] trích 4658 đoạn (n_jobs=1)
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 16327.01it/s]
+[transformers] [1mWhisperModel LOAD REPORT[0m from: vinai/PhoWhisper-small
+Key             | Status     |  | 
+----------------+------------+--+-
+proj_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    400/4658  312s    800/4658  616s    1200/4658  921s    1600/4658  1231s    2000/4658  1522s    2400/4658  1815s    2800/4658  2128s    3200/4658  2396s    3600/4658  2665s    4000/4658  2942s    4400/4658  3218s    4658/4658  3424s
+    chọn tham số 0.01 (UA val 48.5)
+  [pp3_whisper/clean] trích 616 đoạn (n_jobs=1)
+    400/616  296s    616/616  468s
+  pp3/whisper_L0 PB seed 0 fold 0: train 4171 val 487 test 616 | UA clean 51.3 | 3954s
+    chọn tham số 0.01 (UA val 53.9)
+  pp3/whisper_L0 PB seed 0 fold 1: train 4161 val 502 test 611 | UA clean 43.7 | 36s
+    chọn tham số 0.1 (UA val 47.0)
+  pp3/whisper_L0 PB seed 0 fold 2: train 4166 val 498 test 610 | UA clean 47.5 | 16s
+    chọn tham số 0.1 (UA val 56.2)
+  pp3/whisper_L0 PB seed 0 fold 3: train 4177 val 487 test 610 | UA clean 49.9 | 53s
+    chọn tham số 0.1 (UA val 51.3)
+  pp3/whisper_L0 PB seed 0 fold 4: train 4174 val 490 test 610 | UA clean 47.0 | 95s
+=> pp3/whisper_L0 PB s0 clean   UA 47.9 [44.1, 50.9]  WA 47.2  F1 47.7
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md

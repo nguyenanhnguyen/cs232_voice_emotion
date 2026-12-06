@@ -1,0 +1,115 @@
+$ python run.py pp1 --config mfcc --conditions all --jobs 4
+    chọn tham số 1 (UA val 44.2)
+  [pp1_mfcc/env20] trích 616 đoạn (n_jobs=4)
+    400/616  19s    616/616  24s
+  [pp1_mfcc/env10] trích 616 đoạn (n_jobs=4)
+    400/616  6s    616/616  10s
+  [pp1_mfcc/env5] trích 616 đoạn (n_jobs=4)
+    400/616  6s    616/616  10s
+  [pp1_mfcc/env0] trích 616 đoạn (n_jobs=4)
+    400/616  5s    616/616  7s
+  pp1/mfcc PB seed 0 fold 0: train 4171 val 487 test 616 | UA clean 43.8 | 173s
+    chọn tham số 10 (UA val 43.3)
+  [pp1_mfcc/env20] trích 611 đoạn (n_jobs=4)
+    400/611  12s    611/611  16s
+  [pp1_mfcc/env10] trích 611 đoạn (n_jobs=4)
+    400/611  6s    611/611  9s
+  [pp1_mfcc/env5] trích 611 đoạn (n_jobs=4)
+    400/611  6s    611/611  9s
+  [pp1_mfcc/env0] trích 611 đoạn (n_jobs=4)
+    400/611  6s    611/611  9s
+  pp1/mfcc PB seed 0 fold 1: train 4161 val 502 test 611 | UA clean 44.8 | 182s
+    chọn tham số 10 (UA val 40.6)
+  [pp1_mfcc/env20] trích 610 đoạn (n_jobs=4)
+    400/610  10s    610/610  16s
+  [pp1_mfcc/env10] trích 610 đoạn (n_jobs=4)
+    400/610  6s    610/610  9s
+  [pp1_mfcc/env5] trích 610 đoạn (n_jobs=4)
+    400/610  5s    610/610  8s
+  [pp1_mfcc/env0] trích 610 đoạn (n_jobs=4)
+    400/610  8s    610/610  12s
+  pp1/mfcc PB seed 0 fold 2: train 4166 val 498 test 610 | UA clean 45.6 | 178s
+    chọn tham số 10 (UA val 49.6)
+  [pp1_mfcc/env20] trích 610 đoạn (n_jobs=4)
+    400/610  11s    610/610  17s
+  [pp1_mfcc/env10] trích 610 đoạn (n_jobs=4)
+    400/610  5s    610/610  8s
+  [pp1_mfcc/env5] trích 610 đoạn (n_jobs=4)
+    400/610  6s    610/610  9s
+  [pp1_mfcc/env0] trích 610 đoạn (n_jobs=4)
+    400/610  5s    610/610  8s
+  pp1/mfcc PB seed 0 fold 3: train 4177 val 487 test 610 | UA clean 43.3 | 201s
+    chọn tham số 10 (UA val 47.5)
+  [pp1_mfcc/env20] trích 610 đoạn (n_jobs=4)
+    400/610  9s    610/610  12s
+  [pp1_mfcc/env10] trích 610 đoạn (n_jobs=4)
+    400/610  6s    610/610  9s
+  [pp1_mfcc/env5] trích 610 đoạn (n_jobs=4)
+    400/610  6s    610/610  9s
+  [pp1_mfcc/env0] trích 610 đoạn (n_jobs=4)
+    400/610  6s    610/610  8s
+  pp1/mfcc PB seed 0 fold 4: train 4174 val 490 test 610 | UA clean 42.5 | 174s
+=> pp1/mfcc PB s0 clean   UA 44.0 [41.2, 46.3]  WA 43.4  F1 42.7
+=> pp1/mfcc PB s0 snr20   UA 38.2 [35.1, 41.5]  WA 40.3  F1 38.5
+=> pp1/mfcc PB s0 snr10   UA 34.2 [31.4, 36.7]  WA 37.5  F1 33.8
+=> pp1/mfcc PB s0 snr5    UA 30.5 [27.7, 33.2]  WA 34.3  F1 28.6
+=> pp1/mfcc PB s0 snr0    UA 27.9 [25.5, 30.1]  WA 32.2  F1 23.6
+=> pp1/mfcc PB s0 env20   UA 41.3 [38.3, 43.7]  WA 41.8  F1 40.7
+=> pp1/mfcc PB s0 env10   UA 37.9 [35.1, 40.3]  WA 39.8  F1 37.2
+=> pp1/mfcc PB s0 env5    UA 35.7 [32.7, 38.3]  WA 38.2  F1 34.9
+=> pp1/mfcc PB s0 env0    UA 35.1 [32.4, 37.5]  WA 38.1  F1 34.3
+=> pp1/mfcc PB s0 mp3_64  UA 41.2 [38.5, 43.2]  WA 39.7  F1 40.0
+=> pp1/mfcc PB s0 mp3_32  UA 40.0 [37.3, 42.2]  WA 38.1  F1 38.2
+=> pp1/mfcc PB s0 mp3_16  UA 30.6 [28.6, 32.8]  WA 26.7  F1 22.7
+=> pp1/mfcc PB s0 sr8k    UA 36.9 [33.9, 39.5]  WA 40.4  F1 36.1
+=> pp1/mfcc PB s0 sr4k    UA 32.9 [29.7, 36.0]  WA 32.3  F1 28.4
+    chọn tham số 1 (UA val 47.1)
+  pp1/mfcc PB seed 1 fold 0: train 4176 val 487 test 611 | UA clean 42.6 | 132s
+    chọn tham số 10 (UA val 46.1)
+  pp1/mfcc PB seed 1 fold 1: train 4162 val 502 test 610 | UA clean 42.4 | 169s
+    chọn tham số 10 (UA val 40.6)
+  pp1/mfcc PB seed 1 fold 2: train 4164 val 500 test 610 | UA clean 47.7 | 139s
+    chọn tham số 10 (UA val 48.1)
+  pp1/mfcc PB seed 1 fold 3: train 4168 val 489 test 617 | UA clean 44.1 | 136s
+    chọn tham số 10 (UA val 43.8)
+  pp1/mfcc PB seed 1 fold 4: train 4163 val 502 test 609 | UA clean 43.0 | 136s
+=> pp1/mfcc PB s1 clean   UA 44.0 [41.3, 46.3]  WA 43.5  F1 42.7
+=> pp1/mfcc PB s1 snr20   UA 38.6 [35.5, 41.6]  WA 40.5  F1 38.8
+=> pp1/mfcc PB s1 snr10   UA 34.2 [31.0, 37.0]  WA 37.2  F1 34.0
+=> pp1/mfcc PB s1 snr5    UA 30.9 [28.0, 33.7]  WA 34.7  F1 29.2
+=> pp1/mfcc PB s1 snr0    UA 28.3 [26.1, 30.1]  WA 32.7  F1 24.0
+=> pp1/mfcc PB s1 env20   UA 41.0 [38.3, 43.2]  WA 41.6  F1 40.2
+=> pp1/mfcc PB s1 env10   UA 37.2 [34.4, 39.5]  WA 39.2  F1 36.4
+=> pp1/mfcc PB s1 env5    UA 36.7 [33.9, 39.0]  WA 39.2  F1 35.7
+=> pp1/mfcc PB s1 env0    UA 34.9 [32.3, 37.4]  WA 37.8  F1 33.9
+=> pp1/mfcc PB s1 mp3_64  UA 42.0 [39.3, 44.1]  WA 40.7  F1 41.0
+=> pp1/mfcc PB s1 mp3_32  UA 40.2 [37.4, 42.5]  WA 38.3  F1 38.4
+=> pp1/mfcc PB s1 mp3_16  UA 30.6 [28.7, 32.7]  WA 26.6  F1 22.5
+=> pp1/mfcc PB s1 sr8k    UA 37.4 [33.9, 40.5]  WA 40.9  F1 36.7
+=> pp1/mfcc PB s1 sr4k    UA 34.0 [30.8, 37.0]  WA 33.5  F1 28.9
+    chọn tham số 1 (UA val 46.5)
+  pp1/mfcc PB seed 2 fold 0: train 4170 val 493 test 611 | UA clean 44.8 | 132s
+    chọn tham số 10 (UA val 40.9)
+  pp1/mfcc PB seed 2 fold 1: train 4149 val 509 test 616 | UA clean 45.2 | 150s
+    chọn tham số 10 (UA val 41.3)
+  pp1/mfcc PB seed 2 fold 2: train 4154 val 509 test 611 | UA clean 47.1 | 141s
+    chọn tham số 10 (UA val 48.1)
+  pp1/mfcc PB seed 2 fold 3: train 4174 val 490 test 610 | UA clean 42.0 | 114s
+    chọn tham số 10 (UA val 46.3)
+  pp1/mfcc PB seed 2 fold 4: train 4175 val 490 test 609 | UA clean 43.8 | 117s
+=> pp1/mfcc PB s2 clean   UA 44.6 [41.7, 47.0]  WA 44.1  F1 43.3
+=> pp1/mfcc PB s2 snr20   UA 39.0 [35.6, 42.6]  WA 41.0  F1 39.4
+=> pp1/mfcc PB s2 snr10   UA 34.7 [31.7, 37.3]  WA 38.0  F1 34.4
+=> pp1/mfcc PB s2 snr5    UA 31.1 [28.3, 33.8]  WA 35.1  F1 29.0
+=> pp1/mfcc PB s2 snr0    UA 28.3 [26.3, 30.0]  WA 32.7  F1 23.9
+=> pp1/mfcc PB s2 env20   UA 41.7 [38.7, 44.3]  WA 42.5  F1 41.1
+=> pp1/mfcc PB s2 env10   UA 38.2 [35.5, 40.6]  WA 40.2  F1 37.4
+=> pp1/mfcc PB s2 env5    UA 35.8 [33.2, 38.1]  WA 38.2  F1 34.9
+=> pp1/mfcc PB s2 env0    UA 35.2 [32.4, 37.6]  WA 38.1  F1 34.2
+=> pp1/mfcc PB s2 mp3_64  UA 41.9 [39.5, 43.9]  WA 40.9  F1 41.0
+=> pp1/mfcc PB s2 mp3_32  UA 40.9 [38.2, 43.2]  WA 39.3  F1 39.4
+=> pp1/mfcc PB s2 mp3_16  UA 31.0 [28.9, 33.3]  WA 27.1  F1 23.1
+=> pp1/mfcc PB s2 sr8k    UA 37.6 [34.7, 40.4]  WA 41.2  F1 36.9
+=> pp1/mfcc PB s2 sr4k    UA 34.0 [30.8, 37.0]  WA 33.5  F1 29.1
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
+Log: D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\logs\20261130-142324_pp1_mfcc_PB_all.log

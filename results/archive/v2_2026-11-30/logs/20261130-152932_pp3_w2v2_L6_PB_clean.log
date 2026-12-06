@@ -1,0 +1,25 @@
+$ python run.py pp3 --config w2v2_L6 --seeds 1 2
+    chọn tham số 0.01 (UA val 59.5)
+  pp3/w2v2_L6 PB seed 1 fold 0: train 4176 val 487 test 611 | UA clean 56.1 | 65s
+    chọn tham số 0.01 (UA val 61.0)
+  pp3/w2v2_L6 PB seed 1 fold 1: train 4162 val 502 test 610 | UA clean 53.8 | 58s
+    chọn tham số 0.01 (UA val 55.7)
+  pp3/w2v2_L6 PB seed 1 fold 2: train 4164 val 500 test 610 | UA clean 64.9 | 55s
+    chọn tham số 0.01 (UA val 53.2)
+  pp3/w2v2_L6 PB seed 1 fold 3: train 4168 val 489 test 617 | UA clean 59.6 | 60s
+    chọn tham số 0.01 (UA val 56.1)
+  pp3/w2v2_L6 PB seed 1 fold 4: train 4163 val 502 test 609 | UA clean 61.3 | 60s
+=> pp3/w2v2_L6 PB s1 clean   UA 59.2 [56.4, 61.9]  WA 57.8  F1 58.6
+    chọn tham số 0.01 (UA val 56.2)
+  pp3/w2v2_L6 PB seed 2 fold 0: train 4170 val 493 test 611 | UA clean 57.5 | 64s
+    chọn tham số 0.01 (UA val 57.4)
+  pp3/w2v2_L6 PB seed 2 fold 1: train 4149 val 509 test 616 | UA clean 54.6 | 60s
+    chọn tham số 0.01 (UA val 59.8)
+  pp3/w2v2_L6 PB seed 2 fold 2: train 4154 val 509 test 611 | UA clean 64.4 | 65s
+    chọn tham số 0.01 (UA val 53.0)
+  pp3/w2v2_L6 PB seed 2 fold 3: train 4174 val 490 test 610 | UA clean 61.4 | 74s
+    chọn tham số 0.01 (UA val 57.8)
+  pp3/w2v2_L6 PB seed 2 fold 4: train 4175 val 490 test 609 | UA clean 58.8 | 78s
+=> pp3/w2v2_L6 PB s2 clean   UA 59.3 [56.5, 62.0]  WA 58.1  F1 58.9
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
+Log: D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\logs\20261130-152932_pp3_w2v2_L6_PB_clean.log

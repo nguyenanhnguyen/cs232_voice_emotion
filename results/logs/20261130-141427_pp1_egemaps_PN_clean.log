@@ -1,0 +1,40 @@
+$ python run.py pp1 --config egemaps --protocol PN --jobs 4
+  [pp1_egemaps/clean] trích 5 đoạn (n_jobs=4)
+    5/5  5s
+    chọn tham số 1 (UA val 58.6)
+  [pp1_egemaps/clean] trích 1 đoạn (n_jobs=4)
+    1/1  0s
+  pp1/egemaps PN seed 0 fold 0: train 3379 val 845 test 1056 | UA clean 58.4 | 24s
+    chọn tham số 10 (UA val 58.7)
+  pp1/egemaps PN seed 0 fold 1: train 3379 val 845 test 1056 | UA clean 61.0 | 22s
+    chọn tham số 1 (UA val 57.2)
+  pp1/egemaps PN seed 0 fold 2: train 3379 val 845 test 1056 | UA clean 57.4 | 22s
+    chọn tham số 10 (UA val 58.5)
+  pp1/egemaps PN seed 0 fold 3: train 3379 val 845 test 1056 | UA clean 59.5 | 23s
+    chọn tham số 10 (UA val 60.7)
+  pp1/egemaps PN seed 0 fold 4: train 3379 val 845 test 1056 | UA clean 61.5 | 22s
+=> pp1/egemaps PN s0 clean   UA 59.6 [55.5, 60.8]  WA 59.9  F1 59.5
+    chọn tham số 1 (UA val 57.6)
+  pp1/egemaps PN seed 1 fold 0: train 3379 val 845 test 1056 | UA clean 55.8 | 22s
+    chọn tham số 10 (UA val 59.7)
+  pp1/egemaps PN seed 1 fold 1: train 3379 val 845 test 1056 | UA clean 60.8 | 24s
+    chọn tham số 1 (UA val 56.5)
+  pp1/egemaps PN seed 1 fold 2: train 3379 val 845 test 1056 | UA clean 59.7 | 23s
+    chọn tham số 10 (UA val 60.0)
+  pp1/egemaps PN seed 1 fold 3: train 3379 val 845 test 1056 | UA clean 61.0 | 23s
+    chọn tham số 10 (UA val 63.0)
+  pp1/egemaps PN seed 1 fold 4: train 3379 val 845 test 1056 | UA clean 59.1 | 25s
+=> pp1/egemaps PN s1 clean   UA 59.3 [54.5, 60.9]  WA 59.6  F1 59.2
+    chọn tham số 1 (UA val 59.8)
+  pp1/egemaps PN seed 2 fold 0: train 3379 val 845 test 1056 | UA clean 56.5 | 23s
+    chọn tham số 10 (UA val 59.6)
+  pp1/egemaps PN seed 2 fold 1: train 3379 val 845 test 1056 | UA clean 62.2 | 23s
+    chọn tham số 10 (UA val 59.4)
+  pp1/egemaps PN seed 2 fold 2: train 3379 val 845 test 1056 | UA clean 59.4 | 22s
+    chọn tham số 10 (UA val 61.6)
+  pp1/egemaps PN seed 2 fold 3: train 3379 val 845 test 1056 | UA clean 59.5 | 22s
+    chọn tham số 10 (UA val 59.8)
+  pp1/egemaps PN seed 2 fold 4: train 3379 val 845 test 1056 | UA clean 61.7 | 25s
+=> pp1/egemaps PN s2 clean   UA 59.9 [56.3, 61.3]  WA 60.2  F1 59.8
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
+Log: D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\logs\20261130-141427_pp1_egemaps_PN_clean.log

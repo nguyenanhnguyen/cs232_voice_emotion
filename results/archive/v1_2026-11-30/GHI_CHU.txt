@@ -1,0 +1,2 @@
+Ảnh chụp results/ lúc 2026-11-30 14:05.
+Đợt 1: PP1/PP2/PP3 trên PA/PB/PC; snr* = nhiễu trắng; quét lớp PP3 chỉ seed 0; tham số PP2 (patience 10, lr cosine) chỉnh có nhìn test fold 0 của seed 0.

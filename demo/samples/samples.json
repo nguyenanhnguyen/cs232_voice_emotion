@@ -1,0 +1,110 @@
+[
+ {
+  "file": "angry_04054.wav",
+  "label": "angry",
+  "speaker": 96,
+  "gender": "female",
+  "accent": "south",
+  "duration": 2.7,
+  "hard": false
+ },
+ {
+  "file": "angry_04095.wav",
+  "label": "angry",
+  "speaker": 63,
+  "gender": "male",
+  "accent": "south",
+  "duration": 2.8,
+  "hard": false
+ },
+ {
+  "file": "angry_03929.wav",
+  "label": "angry",
+  "speaker": 2,
+  "gender": "female",
+  "accent": "south",
+  "duration": 2.0,
+  "hard": true
+ },
+ {
+  "file": "happy_00674.wav",
+  "label": "happy",
+  "speaker": 6,
+  "gender": "female",
+  "accent": "mid",
+  "duration": 3.5,
+  "hard": false
+ },
+ {
+  "file": "happy_00747.wav",
+  "label": "happy",
+  "speaker": 68,
+  "gender": "female",
+  "accent": "south",
+  "duration": 2.8,
+  "hard": false
+ },
+ {
+  "file": "happy_00680.wav",
+  "label": "happy",
+  "speaker": 77,
+  "gender": "female",
+  "accent": "north",
+  "duration": 2.5,
+  "hard": true
+ },
+ {
+  "file": "neutral_05149.wav",
+  "label": "neutral",
+  "speaker": 59,
+  "gender": "female",
+  "accent": "south",
+  "duration": 3.1,
+  "hard": false
+ },
+ {
+  "file": "neutral_02064.wav",
+  "label": "neutral",
+  "speaker": 127,
+  "gender": "male",
+  "accent": "north",
+  "duration": 2.2,
+  "hard": false
+ },
+ {
+  "file": "neutral_03578.wav",
+  "label": "neutral",
+  "speaker": 55,
+  "gender": "female",
+  "accent": "south",
+  "duration": 4.6,
+  "hard": true
+ },
+ {
+  "file": "sad_04648.wav",
+  "label": "sad",
+  "speaker": 58,
+  "gender": "female",
+  "accent": "south",
+  "duration": 3.1,
+  "hard": false
+ },
+ {
+  "file": "sad_00637.wav",
+  "label": "sad",
+  "speaker": 87,
+  "gender": "male",
+  "accent": "north",
+  "duration": 3.5,
+  "hard": false
+ },
+ {
+  "file": "sad_00465.wav",
+  "label": "sad",
+  "speaker": 30,
+  "gender": "female",
+  "accent": "north",
+  "duration": 2.0,
+  "hard": true
+ }
+]

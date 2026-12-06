@@ -1,0 +1,10 @@
+{
+ "fold": "PB seed 0 fold 0",
+ "n_train": 4658,
+ "n_test": 616,
+ "ua_test_fold": {
+  "pp1": 43.8,
+  "pp2": 38.7,
+  "pp3": 60.6
+ }
+}

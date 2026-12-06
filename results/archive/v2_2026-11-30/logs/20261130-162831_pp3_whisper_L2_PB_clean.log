@@ -1,0 +1,25 @@
+$ python run.py pp3 --config whisper_L2 --seeds 1 2
+    chọn tham số 0.01 (UA val 54.5)
+  pp3/whisper_L2 PB seed 1 fold 0: train 4176 val 487 test 611 | UA clean 51.3 | 36s
+    chọn tham số 0.01 (UA val 55.3)
+  pp3/whisper_L2 PB seed 1 fold 1: train 4162 val 502 test 610 | UA clean 52.4 | 18s
+    chọn tham số 0.01 (UA val 49.5)
+  pp3/whisper_L2 PB seed 1 fold 2: train 4164 val 500 test 610 | UA clean 61.4 | 16s
+    chọn tham số 0.01 (UA val 53.9)
+  pp3/whisper_L2 PB seed 1 fold 3: train 4168 val 489 test 617 | UA clean 52.7 | 18s
+    chọn tham số 0.01 (UA val 56.9)
+  pp3/whisper_L2 PB seed 1 fold 4: train 4163 val 502 test 609 | UA clean 57.2 | 11s
+=> pp3/whisper_L2 PB s1 clean   UA 55.0 [51.5, 58.6]  WA 53.9  F1 54.3
+    chọn tham số 0.01 (UA val 52.8)
+  pp3/whisper_L2 PB seed 2 fold 0: train 4170 val 493 test 611 | UA clean 52.2 | 3s
+    chọn tham số 0.01 (UA val 54.0)
+  pp3/whisper_L2 PB seed 2 fold 1: train 4149 val 509 test 616 | UA clean 53.6 | 4s
+    chọn tham số 0.01 (UA val 49.8)
+  pp3/whisper_L2 PB seed 2 fold 2: train 4154 val 509 test 611 | UA clean 60.4 | 4s
+    chọn tham số 0.01 (UA val 54.5)
+  pp3/whisper_L2 PB seed 2 fold 3: train 4174 val 490 test 610 | UA clean 53.6 | 4s
+    chọn tham số 0.01 (UA val 59.7)
+  pp3/whisper_L2 PB seed 2 fold 4: train 4175 val 490 test 609 | UA clean 54.8 | 5s
+=> pp3/whisper_L2 PB s2 clean   UA 54.9 [51.6, 58.3]  WA 53.9  F1 54.3
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
+Log: D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\logs\20261130-162831_pp3_whisper_L2_PB_clean.log

@@ -1,0 +1,36 @@
+$ python run.py pp2 --config logmel_wide
+    epoch tốt nhất 25/35, UA val 46.9
+  pp2/logmel_wide PB seed 0 fold 0: train 4171 val 487 test 616 | UA clean 36.1 | 323s
+    epoch tốt nhất 14/24, UA val 51.0
+  pp2/logmel_wide PB seed 0 fold 1: train 4161 val 502 test 611 | UA clean 45.0 | 218s
+    epoch tốt nhất 3/13, UA val 42.2
+  pp2/logmel_wide PB seed 0 fold 2: train 4166 val 498 test 610 | UA clean 39.1 | 120s
+    epoch tốt nhất 1/11, UA val 45.5
+  pp2/logmel_wide PB seed 0 fold 3: train 4177 val 487 test 610 | UA clean 40.7 | 102s
+    epoch tốt nhất 1/11, UA val 45.2
+  pp2/logmel_wide PB seed 0 fold 4: train 4174 val 490 test 610 | UA clean 36.4 | 102s
+=> pp2/logmel_wide PB s0 clean   UA 39.4 [34.1, 44.6]  WA 40.7  F1 38.3
+    epoch tốt nhất 6/16, UA val 47.0
+  pp2/logmel_wide PB seed 1 fold 0: train 4176 val 487 test 611 | UA clean 41.9 | 149s
+    epoch tốt nhất 34/40, UA val 52.8
+  pp2/logmel_wide PB seed 1 fold 1: train 4162 val 502 test 610 | UA clean 40.3 | 641s
+    epoch tốt nhất 2/12, UA val 41.8
+  pp2/logmel_wide PB seed 1 fold 2: train 4164 val 500 test 610 | UA clean 38.7 | 256s
+    epoch tốt nhất 4/14, UA val 48.0
+  pp2/logmel_wide PB seed 1 fold 3: train 4168 val 489 test 617 | UA clean 43.0 | 275s
+    epoch tốt nhất 1/11, UA val 49.1
+  pp2/logmel_wide PB seed 1 fold 4: train 4163 val 502 test 609 | UA clean 41.0 | 236s
+=> pp2/logmel_wide PB s1 clean   UA 41.0 [37.2, 44.3]  WA 40.8  F1 40.3
+    epoch tốt nhất 3/13, UA val 44.5
+  pp2/logmel_wide PB seed 2 fold 0: train 4170 val 493 test 611 | UA clean 32.9 | 258s
+    epoch tốt nhất 7/17, UA val 48.0
+  pp2/logmel_wide PB seed 2 fold 1: train 4149 val 509 test 616 | UA clean 40.9 | 423s
+    epoch tốt nhất 12/22, UA val 46.3
+  pp2/logmel_wide PB seed 2 fold 2: train 4154 val 509 test 611 | UA clean 49.3 | 481s
+    epoch tốt nhất 6/16, UA val 50.8
+  pp2/logmel_wide PB seed 2 fold 3: train 4174 val 490 test 610 | UA clean 42.4 | 326s
+    epoch tốt nhất 33/40, UA val 51.3
+  pp2/logmel_wide PB seed 2 fold 4: train 4175 val 490 test 609 | UA clean 43.5 | 960s
+=> pp2/logmel_wide PB s2 clean   UA 41.8 [37.6, 46.0]  WA 43.2  F1 40.2
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
+Log: D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\logs\20261130-140538_pp2_logmel_wide_PB_clean.log

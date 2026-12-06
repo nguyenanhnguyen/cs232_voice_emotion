@@ -1,0 +1,67 @@
+    epoch tốt nhất 34/40, UA val 54.9
+  pp2/logmel PA seed 0 fold 0: train 3375 val 844 test 1055 | UA clean 54.7 | 429s
+    epoch tốt nhất 17/27, UA val 52.6
+  pp2/logmel PA seed 0 fold 1: train 3375 val 844 test 1055 | UA clean 52.4 | 299s
+    epoch tốt nhất 36/40, UA val 56.1
+  pp2/logmel PA seed 0 fold 2: train 3376 val 844 test 1054 | UA clean 55.0 | 434s
+    epoch tốt nhất 16/26, UA val 52.2
+  pp2/logmel PA seed 0 fold 3: train 3375 val 844 test 1055 | UA clean 54.9 | 196s
+    epoch tốt nhất 38/40, UA val 54.8
+  pp2/logmel PA seed 0 fold 4: train 3375 val 844 test 1055 | UA clean 55.4 | 381s
+=> pp2/logmel PA s0 clean   UA 54.5 [48.3, 56.6]  WA 54.5  F1 53.6
+    epoch tốt nhất 34/40, UA val 56.1
+  pp2/logmel PA seed 1 fold 0: train 3376 val 843 test 1055 | UA clean 55.6 | 178s
+    epoch tốt nhất 16/26, UA val 52.5
+  pp2/logmel PA seed 1 fold 1: train 3375 val 844 test 1055 | UA clean 49.9 | 118s
+    epoch tốt nhất 40/40, UA val 58.2
+  pp2/logmel PA seed 1 fold 2: train 3375 val 844 test 1055 | UA clean 55.3 | 176s
+    epoch tốt nhất 40/40, UA val 58.1
+  pp2/logmel PA seed 1 fold 3: train 3375 val 844 test 1055 | UA clean 55.0 | 167s
+    epoch tốt nhất 35/40, UA val 53.5
+  pp2/logmel PA seed 1 fold 4: train 3376 val 844 test 1054 | UA clean 55.4 | 168s
+=> pp2/logmel PA s1 clean   UA 54.2 [47.9, 56.2]  WA 54.3  F1 53.4
+    epoch tốt nhất 7/17, UA val 51.8
+  pp2/logmel PA seed 2 fold 0: train 3375 val 844 test 1055 | UA clean 50.2 | 75s
+    epoch tốt nhất 16/26, UA val 54.2
+  pp2/logmel PA seed 2 fold 1: train 3375 val 844 test 1055 | UA clean 49.0 | 112s
+    epoch tốt nhất 34/40, UA val 54.5
+  pp2/logmel PA seed 2 fold 2: train 3375 val 844 test 1055 | UA clean 56.3 | 168s
+    epoch tốt nhất 34/40, UA val 54.6
+  pp2/logmel PA seed 2 fold 3: train 3376 val 844 test 1054 | UA clean 52.1 | 172s
+    epoch tốt nhất 30/40, UA val 56.8
+  pp2/logmel PA seed 2 fold 4: train 3375 val 844 test 1055 | UA clean 54.5 | 204s
+=> pp2/logmel PA s2 clean   UA 52.4 [46.2, 54.5]  WA 52.6  F1 51.5
+    epoch tốt nhất 5/15, UA val 47.7
+  pp2/logmel PC seed 0 fold 0: train 1954 val 487 test 616 | UA clean 32.4 | 45s
+    epoch tốt nhất 17/27, UA val 42.6
+  pp2/logmel PC seed 0 fold 1: train 1944 val 502 test 611 | UA clean 44.2 | 88s
+    epoch tốt nhất 5/15, UA val 36.9
+  pp2/logmel PC seed 0 fold 2: train 1949 val 498 test 610 | UA clean 42.2 | 50s
+    epoch tốt nhất 15/25, UA val 37.7
+  pp2/logmel PC seed 0 fold 3: train 1960 val 487 test 610 | UA clean 48.5 | 78s
+    epoch tốt nhất 24/34, UA val 48.3
+  pp2/logmel PC seed 0 fold 4: train 1957 val 490 test 610 | UA clean 45.7 | 221s
+=> pp2/logmel PC s0 clean   UA 42.5 [37.8, 46.8]  WA 42.3  F1 40.5
+    epoch tốt nhất 23/33, UA val 48.7
+  pp2/logmel PC seed 1 fold 0: train 1959 val 487 test 611 | UA clean 34.5 | 217s
+    epoch tốt nhất 8/18, UA val 47.5
+  pp2/logmel PC seed 1 fold 1: train 1945 val 502 test 610 | UA clean 34.3 | 123s
+    epoch tốt nhất 7/17, UA val 34.9
+  pp2/logmel PC seed 1 fold 2: train 1947 val 500 test 610 | UA clean 44.2 | 117s
+    epoch tốt nhất 16/26, UA val 41.7
+  pp2/logmel PC seed 1 fold 3: train 1951 val 489 test 617 | UA clean 42.4 | 178s
+    epoch tốt nhất 20/30, UA val 51.9
+  pp2/logmel PC seed 1 fold 4: train 1946 val 502 test 609 | UA clean 45.0 | 205s
+=> pp2/logmel PC s1 clean   UA 40.1 [34.9, 45.2]  WA 39.8  F1 39.7
+    epoch tốt nhất 11/21, UA val 48.4
+  pp2/logmel PC seed 2 fold 0: train 1953 val 493 test 611 | UA clean 32.9 | 144s
+    epoch tốt nhất 4/14, UA val 48.7
+  pp2/logmel PC seed 2 fold 1: train 1932 val 509 test 616 | UA clean 36.5 | 96s
+    epoch tốt nhất 16/26, UA val 44.0
+  pp2/logmel PC seed 2 fold 2: train 1937 val 509 test 611 | UA clean 45.7 | 177s
+    epoch tốt nhất 5/15, UA val 39.0
+  pp2/logmel PC seed 2 fold 3: train 1957 val 490 test 610 | UA clean 43.7 | 104s
+    epoch tốt nhất 24/34, UA val 47.9
+  pp2/logmel PC seed 2 fold 4: train 1958 val 490 test 609 | UA clean 41.4 | 233s
+=> pp2/logmel PC s2 clean   UA 40.1 [36.0, 44.0]  WA 40.4  F1 38.5
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md

@@ -1,0 +1,40 @@
+$ python run.py pp1 --config mfcc --protocol PN --jobs 4
+  [pp1_mfcc/clean] trích 5 đoạn (n_jobs=4)
+    5/5  5s
+    chọn tham số 10 (UA val 59.0)
+  [pp1_mfcc/clean] trích 1 đoạn (n_jobs=4)
+    1/1  0s
+  pp1/mfcc PN seed 0 fold 0: train 3379 val 845 test 1056 | UA clean 59.7 | 37s
+    chọn tham số 1 (UA val 60.9)
+  pp1/mfcc PN seed 0 fold 1: train 3379 val 845 test 1056 | UA clean 59.7 | 33s
+    chọn tham số 1 (UA val 59.6)
+  pp1/mfcc PN seed 0 fold 2: train 3379 val 845 test 1056 | UA clean 59.1 | 29s
+    chọn tham số 10 (UA val 58.6)
+  pp1/mfcc PN seed 0 fold 3: train 3379 val 845 test 1056 | UA clean 59.4 | 32s
+    chọn tham số 1 (UA val 60.0)
+  pp1/mfcc PN seed 0 fold 4: train 3379 val 845 test 1056 | UA clean 58.2 | 30s
+=> pp1/mfcc PN s0 clean   UA 59.2 [55.7, 61.0]  WA 59.8  F1 59.2
+    chọn tham số 1 (UA val 57.3)
+  pp1/mfcc PN seed 1 fold 0: train 3379 val 845 test 1056 | UA clean 57.4 | 30s
+    chọn tham số 10 (UA val 60.5)
+  pp1/mfcc PN seed 1 fold 1: train 3379 val 845 test 1056 | UA clean 62.4 | 32s
+    chọn tham số 10 (UA val 58.6)
+  pp1/mfcc PN seed 1 fold 2: train 3379 val 845 test 1056 | UA clean 59.1 | 31s
+    chọn tham số 1 (UA val 59.9)
+  pp1/mfcc PN seed 1 fold 3: train 3379 val 845 test 1056 | UA clean 59.5 | 30s
+    chọn tham số 10 (UA val 59.8)
+  pp1/mfcc PN seed 1 fold 4: train 3379 val 845 test 1056 | UA clean 59.9 | 31s
+=> pp1/mfcc PN s1 clean   UA 59.7 [55.8, 61.3]  WA 60.1  F1 59.7
+    chọn tham số 10 (UA val 61.9)
+  pp1/mfcc PN seed 2 fold 0: train 3379 val 845 test 1056 | UA clean 59.2 | 32s
+    chọn tham số 10 (UA val 58.7)
+  pp1/mfcc PN seed 2 fold 1: train 3379 val 845 test 1056 | UA clean 58.4 | 45s
+    chọn tham số 1 (UA val 58.7)
+  pp1/mfcc PN seed 2 fold 2: train 3379 val 845 test 1056 | UA clean 61.5 | 40s
+    chọn tham số 10 (UA val 58.3)
+  pp1/mfcc PN seed 2 fold 3: train 3379 val 845 test 1056 | UA clean 61.6 | 40s
+    chọn tham số 10 (UA val 59.1)
+  pp1/mfcc PN seed 2 fold 4: train 3379 val 845 test 1056 | UA clean 60.6 | 39s
+=> pp1/mfcc PN s2 clean   UA 60.3 [57.7, 62.0]  WA 60.6  F1 60.2
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
+Log: D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\logs\20261130-140538_pp1_mfcc_PN_clean.log

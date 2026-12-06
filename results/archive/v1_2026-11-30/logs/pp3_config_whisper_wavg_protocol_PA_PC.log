@@ -1,0 +1,97 @@
+    epoch tốt nhất 3/11, UA val 73.6
+    trọng số các lớp: 0.03 0.01 0.05 0.08 0.06 0.19 0.05 0.17 0.04 0.01 0.01 0.08 0.22 (lớn nhất: lớp 12)
+  pp3/whisper_wavg PA seed 0 fold 0: train 3375 val 844 test 1055 | UA clean 70.7 | 10s
+    epoch tốt nhất 5/13, UA val 73.7
+    trọng số các lớp: 0.00 0.00 0.00 0.02 0.01 0.37 0.07 0.21 0.03 0.00 0.02 0.06 0.20 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 0 fold 1: train 3375 val 844 test 1055 | UA clean 70.7 | 9s
+    epoch tốt nhất 16/24, UA val 70.8
+    trọng số các lớp: 0.00 0.00 0.00 0.00 0.00 0.54 0.00 0.22 0.01 0.00 0.00 0.01 0.21 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 0 fold 2: train 3376 val 844 test 1054 | UA clean 70.7 | 15s
+    epoch tốt nhất 6/14, UA val 72.5
+    trọng số các lớp: 0.01 0.00 0.01 0.02 0.02 0.37 0.11 0.20 0.04 0.01 0.01 0.01 0.20 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 0 fold 3: train 3375 val 844 test 1055 | UA clean 72.5 | 10s
+    epoch tốt nhất 5/13, UA val 73.4
+    trọng số các lớp: 0.01 0.00 0.00 0.01 0.01 0.48 0.09 0.12 0.04 0.01 0.02 0.03 0.18 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 0 fold 4: train 3375 val 844 test 1055 | UA clean 74.2 | 8s
+=> pp3/whisper_wavg PA s0 clean   UA 71.7 [65.0, 75.2]  WA 71.9  F1 71.7
+    epoch tốt nhất 4/12, UA val 72.5
+    trọng số các lớp: 0.04 0.01 0.01 0.04 0.04 0.41 0.03 0.14 0.02 0.01 0.01 0.02 0.23 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 1 fold 0: train 3376 val 843 test 1055 | UA clean 70.6 | 8s
+    epoch tốt nhất 3/11, UA val 70.3
+    trọng số các lớp: 0.02 0.01 0.01 0.02 0.05 0.38 0.06 0.17 0.02 0.01 0.01 0.05 0.19 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 1 fold 1: train 3375 val 844 test 1055 | UA clean 69.8 | 7s
+    epoch tốt nhất 2/10, UA val 74.3
+    trọng số các lớp: 0.05 0.01 0.01 0.07 0.05 0.19 0.11 0.31 0.05 0.01 0.01 0.02 0.11 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PA seed 1 fold 2: train 3375 val 844 test 1055 | UA clean 72.6 | 6s
+    epoch tốt nhất 9/17, UA val 74.1
+    trọng số các lớp: 0.01 0.00 0.00 0.02 0.04 0.34 0.02 0.28 0.01 0.00 0.00 0.00 0.28 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 1 fold 3: train 3375 val 844 test 1055 | UA clean 72.5 | 11s
+    epoch tốt nhất 3/11, UA val 72.0
+    trọng số các lớp: 0.01 0.01 0.01 0.08 0.05 0.23 0.08 0.31 0.03 0.01 0.01 0.03 0.14 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PA seed 1 fold 4: train 3376 val 844 test 1054 | UA clean 71.9 | 7s
+=> pp3/whisper_wavg PA s1 clean   UA 71.5 [63.7, 75.5]  WA 71.5  F1 71.3
+    epoch tốt nhất 5/13, UA val 73.4
+    trọng số các lớp: 0.01 0.01 0.01 0.04 0.06 0.20 0.09 0.32 0.01 0.00 0.00 0.04 0.21 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PA seed 2 fold 0: train 3375 val 844 test 1055 | UA clean 71.0 | 8s
+    epoch tốt nhất 7/15, UA val 72.4
+    trọng số các lớp: 0.01 0.00 0.00 0.02 0.02 0.35 0.15 0.23 0.00 0.00 0.00 0.03 0.18 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 2 fold 1: train 3375 val 844 test 1055 | UA clean 71.3 | 10s
+    epoch tốt nhất 5/13, UA val 70.2
+    trọng số các lớp: 0.01 0.00 0.01 0.04 0.01 0.32 0.01 0.30 0.02 0.00 0.01 0.09 0.17 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 2 fold 2: train 3375 val 844 test 1055 | UA clean 72.4 | 9s
+    epoch tốt nhất 11/19, UA val 70.1
+    trọng số các lớp: 0.00 0.00 0.00 0.04 0.00 0.41 0.01 0.28 0.00 0.00 0.00 0.01 0.25 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 2 fold 3: train 3376 val 844 test 1054 | UA clean 71.5 | 12s
+    epoch tốt nhất 5/13, UA val 71.7
+    trọng số các lớp: 0.01 0.00 0.01 0.01 0.02 0.35 0.02 0.23 0.05 0.01 0.01 0.04 0.25 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PA seed 2 fold 4: train 3375 val 844 test 1055 | UA clean 70.2 | 8s
+=> pp3/whisper_wavg PA s2 clean   UA 71.3 [63.8, 75.6]  WA 71.4  F1 71.2
+    epoch tốt nhất 3/11, UA val 65.5
+    trọng số các lớp: 0.00 0.01 0.01 0.01 0.01 0.23 0.11 0.21 0.06 0.04 0.14 0.13 0.04 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PC seed 0 fold 0: train 1954 val 487 test 616 | UA clean 63.4 | 4s
+    epoch tốt nhất 3/11, UA val 67.3
+    trọng số các lớp: 0.00 0.01 0.01 0.02 0.02 0.24 0.24 0.12 0.06 0.03 0.11 0.08 0.06 (lớn nhất: lớp 6)
+  pp3/whisper_wavg PC seed 0 fold 1: train 1944 val 502 test 611 | UA clean 61.0 | 4s
+    epoch tốt nhất 2/10, UA val 63.0
+    trọng số các lớp: 0.01 0.01 0.01 0.02 0.02 0.18 0.16 0.19 0.12 0.07 0.09 0.10 0.03 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 0 fold 2: train 1949 val 498 test 610 | UA clean 70.3 | 3s
+    epoch tốt nhất 4/12, UA val 59.2
+    trọng số các lớp: 0.00 0.00 0.00 0.01 0.01 0.19 0.12 0.15 0.11 0.07 0.09 0.15 0.10 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PC seed 0 fold 3: train 1960 val 487 test 610 | UA clean 62.2 | 4s
+    epoch tốt nhất 11/19, UA val 62.7
+    trọng số các lớp: 0.00 0.00 0.00 0.00 0.00 0.16 0.36 0.13 0.01 0.02 0.23 0.06 0.04 (lớn nhất: lớp 6)
+  pp3/whisper_wavg PC seed 0 fold 4: train 1957 val 490 test 610 | UA clean 61.4 | 6s
+=> pp3/whisper_wavg PC s0 clean   UA 63.7 [60.6, 66.7]  WA 62.4  F1 63.0
+    epoch tốt nhất 2/10, UA val 63.5
+    trọng số các lớp: 0.01 0.01 0.01 0.03 0.01 0.12 0.12 0.19 0.09 0.07 0.11 0.12 0.11 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 1 fold 0: train 1959 val 487 test 611 | UA clean 64.9 | 3s
+    epoch tốt nhất 1/9, UA val 66.5
+    trọng số các lớp: 0.02 0.02 0.02 0.04 0.04 0.10 0.13 0.18 0.11 0.05 0.09 0.12 0.09 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 1 fold 1: train 1945 val 502 test 610 | UA clean 59.7 | 3s
+    epoch tốt nhất 8/16, UA val 64.2
+    trọng số các lớp: 0.00 0.00 0.00 0.01 0.01 0.24 0.16 0.24 0.01 0.01 0.03 0.11 0.19 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PC seed 1 fold 2: train 1947 val 500 test 610 | UA clean 67.9 | 6s
+    epoch tốt nhất 1/9, UA val 61.9
+    trọng số các lớp: 0.01 0.01 0.02 0.07 0.06 0.15 0.15 0.24 0.10 0.05 0.03 0.06 0.05 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 1 fold 3: train 1951 val 489 test 617 | UA clean 60.1 | 3s
+    epoch tốt nhất 1/9, UA val 62.9
+    trọng số các lớp: 0.02 0.02 0.03 0.05 0.05 0.16 0.10 0.22 0.10 0.06 0.07 0.07 0.06 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 1 fold 4: train 1946 val 502 test 609 | UA clean 68.1 | 3s
+=> pp3/whisper_wavg PC s1 clean   UA 64.1 [61.1, 67.0]  WA 62.7  F1 63.5
+    epoch tốt nhất 2/10, UA val 64.5
+    trọng số các lớp: 0.01 0.01 0.01 0.05 0.05 0.15 0.15 0.22 0.07 0.03 0.05 0.09 0.13 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 2 fold 0: train 1953 val 493 test 611 | UA clean 60.5 | 3s
+    epoch tốt nhất 7/15, UA val 67.8
+    trọng số các lớp: 0.00 0.00 0.00 0.01 0.00 0.26 0.12 0.30 0.02 0.00 0.04 0.15 0.10 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 2 fold 1: train 1932 val 509 test 616 | UA clean 59.6 | 5s
+    epoch tốt nhất 2/10, UA val 64.3
+    trọng số các lớp: 0.01 0.01 0.02 0.06 0.02 0.26 0.06 0.17 0.09 0.03 0.07 0.13 0.07 (lớn nhất: lớp 5)
+  pp3/whisper_wavg PC seed 2 fold 2: train 1937 val 509 test 611 | UA clean 69.5 | 3s
+    epoch tốt nhất 9/17, UA val 59.8
+    trọng số các lớp: 0.00 0.00 0.00 0.00 0.00 0.22 0.12 0.37 0.02 0.01 0.05 0.17 0.04 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 2 fold 3: train 1957 val 490 test 610 | UA clean 58.6 | 6s
+    epoch tốt nhất 8/16, UA val 63.3
+    trọng số các lớp: 0.00 0.00 0.00 0.01 0.00 0.22 0.14 0.45 0.03 0.01 0.01 0.10 0.02 (lớn nhất: lớp 7)
+  pp3/whisper_wavg PC seed 2 fold 4: train 1958 val 490 test 609 | UA clean 63.8 | 6s
+=> pp3/whisper_wavg PC s2 clean   UA 62.4 [59.2, 65.8]  WA 61.0  F1 61.7
+Đã ghi D:\z_DaiHoc\HK-V\CS232-TTDPT\code\cs232_doan_SER\results\report.md
